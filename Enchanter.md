@@ -31,8 +31,23 @@ One max loadout per gear family, with mutually-exclusive *variant* picks you cho
 | mace | unbreaking 3, mending, wind_burst 3 | `mace_impact`: density \| breach |
 | fishing_rod | unbreaking 3, mending, lure 3, luck_of_the_sea 3 | — |
 | elytra / shield | unbreaking 3, mending | — |
+| shears | efficiency 5, unbreaking 3, mending | — |
+| flint & steel / carrot-on-a-stick / warped-fungus-on-a-stick / brush | unbreaking 3, mending | — |
 
-Run `.enc templates` to print the resolved sets under your current variant picks, plus the estimated **levels and bottles** each one costs.
+Every vanilla item that can hold an enchantment has a template — anything else placed in the input chest is left alone.
+
+Run `.enc templates` to print the resolved sets under your current variant picks (curses included), plus the estimated **levels and bottles** each one costs.
+
+### Curses (opt-in, off by default)
+
+The two curses are **independent per-family toggles** — they're never part of a max template and are **never on by default**. Enable one for a family with `.enc curse <family> <vanishing|binding> on`:
+
+| Curse | Applies to | Notes |
+| --- | --- | --- |
+| **Curse of Vanishing** (`vanishing`) | every family | item is destroyed on death instead of dropping |
+| **Curse of Binding** (`binding`) | worn gear only — helmet, chestplate, leggings, boots, **elytra** | can't be removed from an armor slot once equipped |
+
+Toggles are per family, so e.g. `.enc curse sword vanishing on` curses only swords; armor and tools are untouched. When a curse is on, the bot needs a matching **curse book** stocked in the book source (one `vanishing_curse` / `binding_curse` book), same as any other enchant. Turn one off again with `.enc curse <family> <curse> off`. Active curses show up in `.enc templates` and `.enc status`.
 
 ## Setup guide
 
@@ -60,6 +75,7 @@ Run `.enc templates` to print the resolved sets under your current variant picks
 .enc radius <n>                   # discovery radius in blocks (max 32)
 .enc band <down> <up>             # Y range to scan, relative to the bot's feet (default 3/3)
 .enc variant <group> <choice>     # pick a template variant, e.g. sword_damage smite
+.enc curse <family> <vanishing|binding> on/off   # per-family curse opt-in (never on by default)
 .enc templates                    # print resolved templates + estimated levels/bottles
 .enc max <n>                      # stop after n items (0 = until the input chest is empty)
 .enc xp on/off                    # throw XP bottles from the bottle chest to fund the anvil
