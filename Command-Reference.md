@@ -126,7 +126,7 @@ For the **stock** ZenithProxy commands (`connect`, `disconnect`, `help`, `antiaf
 
 # Stash system
 
-Requires the data layer: `database stash on` + `database on` (Postgres + Redis). See [Order System](OrderSystem).
+Requires the data layer (Postgres + Redis). One-command localhost setup: `database stash setup` (or `.db stash on` + `.db on` to add it to an existing DB setup). See [Order System](OrderSystem).
 
 ## [StashScanner](StashScanner) (`ss`)
 

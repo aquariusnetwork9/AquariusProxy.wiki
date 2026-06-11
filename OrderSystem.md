@@ -44,13 +44,17 @@ The stash system reuses the proxy's existing database layer (the same one the st
    ```bash
    apt install postgresql redis-server
    ```
-   Point the proxy at them and turn the stash tables on (they self-provision on start — no manual `psql`):
+   Then **one command** points the proxy at localhost and brings the stash system up — tables self-provision, no manual `psql`:
    ```
-   database host <host> | port <port> | username <user> | password <pw>
-   database lock redis <redis://localhost:6379>     # if your redis differs from the default
-   database stash on                                # provision + run the stash system
-   database on                                      # bring the database layer up
+   database stash setup
    ```
+   That assumes Postgres + Redis on **localhost** (`:5432` / `:6379`, user `postgres`) and, as a stash-only quickstart, it silences the unrelated stats databases. If your Postgres needs a password or runs elsewhere, set it then re-run:
+   ```
+   .db password <pw>                 # and/or: .db host <h> | .db port <n> | .db username <u>
+   .db redis address <redis://…>     # only if Redis isn't on localhost:6379
+   .db stash setup
+   ```
+   To add the stash tables **alongside** an existing database setup instead of the quickstart, use `.db stash on` then `.db on`.
 2. **Seed the catalog** from a dry-run scan ([StashScanner](StashScanner)): `.ss scan` → `.ss dump` → label a `kits.json` → `.ss seed kits.json`.
 3. **Register outgoing chests:** `.order outgoing <x> <y> <z> [label]`.
 4. **Enable fulfilment:** `.of on`. Place a test order and `.order paid <id>` to drive it end-to-end.
