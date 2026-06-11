@@ -27,6 +27,16 @@ It keeps everything ZenithProxy does — an always-online account you can also l
 | [ElytraPilot](ElytraPilot) | `.fly` | autopilot elytra flight — climb/glide travel, nether-highway bounce, trip planner |
 | [Enchanter](Enchanter) | `.enc` | auto-builds max-template gear in an anvil station via the cheapest anvil order |
 
+### Stash system (Postgres + Redis)
+
+A stash-organisation bot + payment-gated order picker. See **[Order System](OrderSystem)** for the full flow + setup.
+
+| Module | Command | What it does |
+| --- | --- | --- |
+| [StashScanner](StashScanner) | `.ss` | read-only stash census — walks storage, reads each shulker's contents, classifies it as a kit, snapshots to Postgres |
+| [OrderFiller](OrderFiller) | `.of` | pops a paid order, withdraws the reserved kit shulkers and deposits them into the order's outgoing chest, posts a manifest |
+| [Order System](OrderSystem) | `.order` | native order intake (catalog / stock / order / status), soft-hold + payment gate + Discord manifest |
+
 ## What's different from ZenithProxy
 
 AquariusProxy is ZenithProxy with:

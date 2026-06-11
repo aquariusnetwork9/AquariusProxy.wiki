@@ -16,3 +16,9 @@
 - [Regear](Regear)
 - [ElytraPilot](ElytraPilot)
 - [Enchanter](Enchanter)
+
+**Stash system**
+
+- [Order System](OrderSystem)
+- [StashScanner](StashScanner)
+- [OrderFiller](OrderFiller)

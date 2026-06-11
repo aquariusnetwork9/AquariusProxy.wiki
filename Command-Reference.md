@@ -123,3 +123,40 @@ For the **stock** ZenithProxy commands (`connect`, `disconnect`, `help`, `antiaf
 .enc pace <action> <settle> <fill> <anvil>
 .enc pauseplayer on/off | autodc on/off
 ```
+
+# Stash system
+
+Requires the data layer: `database stash on` + `database on` (Postgres + Redis). See [Order System](OrderSystem).
+
+## [StashScanner](StashScanner) (`ss`)
+
+```
+.stashscanner on/off | scan
+.ss mode region/list
+.ss region <x> <y> <z> <radius>       # 0 0 0 = use the bot's feet as the origin
+.ss band <down> <up>
+.ss dryrun on/off
+.ss seed [path]                        # load kits.json into the catalog (default: bundled example)
+.ss dump                               # print unmatched content signatures to label
+.ss status
+```
+
+## [OrderFiller](OrderFiller) (`of`)
+
+```
+.orderfiller on/off | pause | resume
+.of maxpertrip <n> | partial on/off
+.of manifestchannel <id>
+.of test <order_id>                    # dispatch a paid order without Redis
+.of status
+```
+
+## [Order System](OrderSystem) (`order`, alias `ord`)
+
+```
+.order catalog | stock
+.order <kit:qty> [kit:qty ...]         # e.g. .order pvp:5 obby:3 food:5
+.order status <order_id> | cancel <order_id>
+.order paid <order_id> [ref]           # admin/test: mark paid + enqueue
+.order outgoing <x> <y> <z> [label]    # admin: register a pickup chest
+```
