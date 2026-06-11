@@ -1,1 +1,42 @@
-Welcome to the AquariusProxy wiki!
+# AquariusProxy
+
+A headless Minecraft proxy/bot for [2b2t.org](https://www.2b2t.org/) (works on any server), built as a fork of [ZenithProxy](https://github.com/rfresh2/ZenithProxy) by rfresh2.
+
+It keeps everything ZenithProxy does — an always-online account you can also log into and control in-game, driven remotely from Discord, a terminal, or in-game chat — and adds a fix to the inventory engine plus a set of **native built-in automation modules** (no plugin jars to manage).
+
+> AquariusProxy implements only the Minecraft network protocol (no rendering / lighting / world-gen). It reads, modifies, cancels, and injects packets in either direction. See the original [ZenithProxy](https://github.com/rfresh2/ZenithProxy) project for the proxy fundamentals and the [2b2t.vc wiki](https://wiki.2b2t.vc) for the full **stock** command reference.
+
+## Getting started
+
+- **[Installation](Installation)** — build or download, run, and the control surfaces (terminal / Discord / in-game)
+- **[Command Reference](Command-Reference)** — every command, grouped by module
+- **[The ShiftClick / inventory fix](The-ShiftClick-Fix)** — why container automation works here
+- **[FAQ](FAQ)**
+
+## Built-in modules
+
+| Module | Command | What it does |
+| --- | --- | --- |
+| [AquariusMiner](AquariusMiner) | `.aqm` | AFK single-block quarry with ender-chest storage, auto-restock, anti-stall self-healing |
+| [AquariusSniffer](AquariusSniffer) | `.aqm sniff` | live / buffered packet capture with scenario templates + substring filters |
+| [PearlPlus](PearlPlus) | `.pp` | stasis-pearl loader (players whisper to teleport home) |
+| [VillagerTrader](VillagerTrader) | `.trader` | fully automatic villager buy / sell / restock / store |
+| [PearlDrop](PearlDrop) | `.pd` | throws ender pearls **into** stasis chambers (the deposit side of PearlPlus) |
+| [KitMaker](KitMaker) | `.km` | mass-produces filled kit shulkers from a template shulker |
+| [Regear](Regear) | `.rg` | one-shot resupply: pulls a kit shulker from an ender chest and gears up |
+| [ElytraPilot](ElytraPilot) | `.fly` | autopilot elytra flight — climb/glide travel, nether-highway bounce, trip planner |
+| [Enchanter](Enchanter) | `.enc` | auto-builds max-template gear in an anvil station via the cheapest anvil order |
+
+## What's different from ZenithProxy
+
+AquariusProxy is ZenithProxy with:
+
+- **Package / branding** renamed `com.zenith` → `com.aquarius`; the product identifies as **AquariusProxy** (banner, jar, Discord).
+- A fixed **[ShiftClick](The-ShiftClick-Fix)** quick-move so shift-clicking actually moves items on 2b2t / Grim-protected servers. Every container-using module depends on it.
+- The nine **native built-in modules** listed above — no plugin jars, no separate config files. Every setting lives in the main `config.json` under `client.extra.<module>` and is configured entirely through commands.
+
+Everything from upstream ZenithProxy (AntiAFK, AutoEat, KillAura, AutoTotem, AutoArmor, VisualRange, Spammer, AutoFish, the Discord / terminal / in-game control surfaces, ViaVersion multi-version support, etc.) is still present and unchanged.
+
+## Credits & license
+
+A fork of [ZenithProxy](https://github.com/rfresh2/ZenithProxy) by **rfresh2** — AquariusProxy would not exist without it. The **VillagerTrader** and **PearlPlus** modules are ported from rfresh2's [ZenithProxyVillagerTrader](https://github.com/rfresh2/ZenithProxyVillagerTrader) and duccss's [PearlPlus](https://github.com/duccss/PearlPlus). Licensed under [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.en.html), the same as ZenithProxy.
