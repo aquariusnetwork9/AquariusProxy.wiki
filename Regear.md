@@ -6,8 +6,9 @@ Command: `.regear` (alias `.rg`).
 
 ## What it does
 
-- Places + opens an ender chest (or finds a placed one within a fallback radius), pulls the kit shulker matched **by custom name** or **by colour**, empties it, returns the empty shulker, and gears up.
+- Places + opens an ender chest (or finds a placed one within a fallback radius), pulls the kit shulker matched **by custom name**, **by colour**, or **by elytra count**, empties it, returns the empty shulker, and gears up.
 - Optional: equip the kit's armor, offhand a totem, return the emptied shulker, pause when a player is near, and disable-when-done (default on — it's a one-shot).
+- **Elytra-refill mode** — drives [ElytraPilot](ElytraPilot)'s mid-haul resupply: instead of taking everything, it swaps **fresh elytras in / spent elytras out** of the kit until the inventory holds a target count of spares, never touching the worn armor-slot elytra. ElytraPilot enables this automatically; see `.fly resupply`.
 
 ## Setup guide
 

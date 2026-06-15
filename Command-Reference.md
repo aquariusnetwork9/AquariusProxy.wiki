@@ -101,14 +101,16 @@ For the **stock** ZenithProxy commands (`connect`, `disconnect`, `help`, `antiaf
 ```
 .elytrapilot on/off
 .fly to <x> <z> | heading <degrees>
-.fly trip <x> <z> [y] | trip highways on/off | trip off
+.fly trip <x> <z> [y] | trip nether <x> <z> | trip highways on/off | trip off
 .fly highway <N/S/E/W/NE/SE/NW/SW>
-.fly ebounce on/off | road <y> | maxspeed <bps>
+.fly ebounce on/off | road <y> | maxspeed <bps> | restart
+.fly native on/off | maxflight <ticks> | seed <n>          # native nether-pathfinder routing
+.fly resupply on/off | resupplyspares <n> | resupplycount <n>   # ender-chest elytra resupply
 .fly ceiling <y> | floor <y> | glidepitch <deg> | climbpitch <deg>
 .fly swap on/off | swapdur <n> | sparedur <n>
 .fly nethercruise <y> | netherceiling <y> | netherpath on/off | netherfrontier <slow> <hold>
-# + boostspeed, interval, lookahead, arrive, descend, glideratio, groundy, takeoff,
-#   reroute, landsearch, baritoneland, climbmargin, landcut, hoppitch, pass — run `.fly`
+# + boostspeed, interval, lookahead, arrive, descend, glideratio, groundy, takeoff, solver,
+#   simticks, reroute, landsearch, baritoneland, bouncedive, bouncedeploy, pass — run `.fly`
 ```
 
 ## [Enchanter](Enchanter) (`enc`)

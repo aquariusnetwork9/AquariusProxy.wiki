@@ -24,7 +24,7 @@ It keeps everything ZenithProxy does — an always-online account you can also l
 | [PearlDrop](PearlDrop) | `.pd` | throws ender pearls **into** stasis chambers (the deposit side of PearlPlus) |
 | [KitMaker](KitMaker) | `.km` | mass-produces filled kit shulkers from a template shulker |
 | [Regear](Regear) | `.rg` | one-shot resupply: pulls a kit shulker from an ender chest and gears up |
-| [ElytraPilot](ElytraPilot) | `.fly` | autopilot elytra flight — climb/glide travel, nether-highway bounce, trip planner |
+| [ElytraPilot](ElytraPilot) | `.fly` | autopilot elytra flight — validated no-firework highway bounce, physics-solver nether flight, overworld trip planner |
 | [Enchanter](Enchanter) | `.enc` | auto-builds max-template gear in an anvil station via the cheapest anvil order |
 
 ### Stash system (Postgres + Redis)

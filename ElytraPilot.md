@@ -1,38 +1,71 @@
 # ElytraPilot — autopilot elytra flight
 
-Autonomous elytra flight: deploys, steers, fires fireworks, avoids terrain, and lands — including 2b2t **nether-highway** travel and a **trip planner** that routes overworld↔nether for long hauls.
+Autonomous elytra flight: deploys, steers, fires fireworks, **simulates its own physics** to stay on course, routes through the nether, and lands itself — covering long-haul travel, the 2b2t **nether-highway bounce**, and a full **overworld↔nether trip planner**.
 
-Command: `.elytrapilot` (alias `.fly`). Needs an elytra worn and firework rockets in the hotbar.
+Command: `.elytrapilot` (alias `.fly`). Needs an elytra worn; firework rockets in the hotbar for climb/glide travel (the highway bounce uses **no** fireworks).
 
-> ⚠️ ElytraPilot is the newest and most experimental module. Flight basics (takeoff / cruise / descent / landing) and bounce-highways are validated; the nether trip planner is a first cut. **Test over open ground before relying on it for a long haul.**
+> ✅ **Validated end-to-end on 2b2t (v4.0.0).** The three headline capabilities below have each been flown and landed live — they are no longer first cuts. Long autonomous hauls still benefit from a supervised first run on new terrain.
 
-## What it does
+## The three validated capabilities
 
-- **Point-to-point** (`.fly to <x> <z>`): flies an efficient **climb / glide** profile — firework-climb to a ceiling, then glide with no fireworks down to a floor, repeat — so most of the trip is free glide. Terrain-aware descent + landing (re-routes around flight-level walls, hands the last covered/indoor leg to Baritone).
-- **Bounce-highway** (`.fly ebounce on`, or `.fly highway <dir>`): the no-firework "bounce" technique along a flat road or a 2b2t nether highway from 0,0 (N/S/E/W + diagonals).
-- **Trip planner** (`.fly trip <x> <z>`): overworld-direct within ~100k of spawn, otherwise enters the nether, flies the nether leg (open-nether 3D look-ahead pathfinding or a highway e-bounce), and exits near the target.
-- **Elytra swap** mid-flight when the worn elytra wears out, a **chunk-loading governor** so it won't outrun 2b2t's slow chunk streaming, and a **2b2t speed cap** (~40 b/s).
+### 1. No-firework nether-highway bounce
+A pure-**input** ground "bounce" along the 2b2t obsidian highways that **Grim accepts**. Hold one input (`forward + jump`) + sprint and re-arm fall-flying each airborne phase; the held jump auto-bounces off the road every ~10 ticks and the sprint-jump speed is preserved by glide drag, so speed ramps up and holds at **~30–38 b/s (peak ~38–39) with zero fireworks and zero setbacks**.
+
+It sustains itself indefinitely:
+- **0-tick elytra hot-swap** — when the worn elytra wears down it atomically swaps in a fresh spare from the hotbar in a single tick (no landing, fall-flying never breaks). Spares in the main inventory fall back to a brief land-swap.
+- **Ender-chest elytra resupply** — when fresh spares run low it runs a Regear cycle (place ender chest → pull a kit shulker → swap fresh elytras in / spent out → return the kit → recover the chest) and resumes the bounce. Needs a carried ender chest, a silk-touch pickaxe, and a kit shulker of elytras in ender storage.
+- **Obstacle stall→pass** and **centerline tracking** route around griefed road blocks and keep the bot on the road axis.
+
+```
+.fly highway <N/S/E/W/NE/SE/NW/SW>   # pick a 2b2t highway from 0,0
+.fly ebounce on                       # arm the no-firework bounce
+.fly restart                          # one-shot clean re-arm after a stall
+```
+
+### 2. Baritone-style nether flight
+For open-nether travel (not a highway), a per-tick **physics-simulation solver** flies the route the way a human "constantly corrects," and native [nether-pathfinder](https://github.com/babbaj/nether-pathfinder) routing plans a path through **unloaded** chunks in ~1s from seed terrain generation — *the native route is the flight plan*. It follows the route through holes rather than climbing to open air, with lava recovery (swim to surface, then redeploy + fire) and a totem-pop abort + logout.
+
+`.fly trip nether <x> <z>` has flown the full leg and **landed on target at full HP with no totems**; 700-block trips are proven (~3.5-block accuracy).
+
+```
+.fly trip nether <x> <z>     # fly to nether coords via the native route
+.fly native on/off           # native nether-pathfinder routing (default on; legacy A* behind off)
+.fly maxflight <ticks>       # safety cap on a single flight leg (raise for long hauls)
+```
+
+### 3. Overworld flight from spawn
+`.fly trip <x> <z>` is overworld-direct near spawn. From a naked spawn it **gears itself up from nothing** — opens a container with no line of sight, self-kills to relocate when stuck, and matches a kit by contents (elytra + fireworks gate) — then flies a **distance-scaled climb / free-glide** cruise (firework-climb to a ceiling, free-glide down to a floor, repeat, so most of the trip is free) and lands dead-on. A full naked-spawn → 25k → on-target landing (HP 20, no rocket depletion) is done.
+
+```
+.fly to <x> <z>              # point-to-point climb/glide, then land
+.fly trip <x> <z> [y]        # plan a journey (overworld-direct, or routed through the nether)
+.fly trip off                # cancel an in-progress trip
+```
 
 ## Setup guide
 
-1. Wear an elytra and put a stack (or several) of firework rockets in the hotbar; optionally a spare elytra in the inventory with `.fly swap on`.
-2. Short hop: `.fly to <x> <z>` over open ground.
-3. Long haul: `.fly trip <x> <z> [y]` (handles the nether routing), or `.fly highway <dir>` then `.fly on` to ride a nether highway.
+1. Wear an elytra. For climb/glide travel, put a stack (or several) of firework rockets in the hotbar. For self-sustaining bounce hauls, add spare elytras (hotbar for seamless swaps) and, optionally, a carried ender chest + silk-touch pickaxe + a kit shulker of elytras in ender storage with `.fly resupply on`.
+2. **Highway bounce:** `.fly highway <dir>` then `.fly ebounce on` (or `.fly restart`).
+3. **Long haul / nether:** `.fly trip <x> <z>` (auto-routes overworld or through the nether), or `.fly trip nether <x> <z>` to fly nether coordinates directly.
 
 ## Commands
 
 ```
 .elytrapilot on/off
-.fly to <x> <z>                   # fly to coords (climb/glide), then land
-.fly heading <degrees>            # free-fly a compass bearing until stopped
-.fly trip <x> <z> [y]             # plan a journey (overworld, or routed through the nether)
-.fly trip highways on/off         # nether leg: e-bounce a highway vs fly open-nether straight
-.fly trip off                     # cancel an in-progress trip
-.fly highway <N/S/E/W/NE/SE/NW/SW>  # follow a 2b2t nether highway from 0,0
-.fly ebounce on/off | road <y> | maxspeed <bps>           # no-firework bounce-highway
+.fly to <x> <z>                    # point-to-point climb/glide, then land
+.fly heading <degrees>             # free-fly a compass bearing until stopped
+.fly trip <x> <z> [y]              # plan a journey (overworld, or routed through the nether)
+.fly trip nether <x> <z>           # fly nether coordinates via the native route
+.fly trip highways on/off          # nether leg: bounce a highway vs fly open-nether
+.fly trip off                      # cancel an in-progress trip
+.fly highway <N/S/E/W/NE/SE/NW/SW> # follow a 2b2t nether highway from 0,0
+.fly ebounce on/off | road <y> | maxspeed <bps>
+.fly restart                       # one-shot clean re-arm of the current mode
+.fly native on/off | maxflight <ticks> | seed <n>   # native nether-pathfinder routing
+.fly swap on/off | swapdur <n> | sparedur <n>       # mid-flight elytra swap
+.fly resupply on/off | resupplyspares <n> | resupplycount <n>   # ender-chest elytra resupply
 .fly ceiling <y> | floor <y> | glidepitch <deg> | climbpitch <deg>   # climb/glide profile
-.fly swap on/off | swapdur <n> | sparedur <n>             # mid-flight elytra swap
-.fly nethercruise <y> | netherceiling <y> | netherpath on/off | netherfrontier <slow> <hold>
+.fly nethercruise <y> | netherceiling <y> | netherfrontier <slow> <hold>
 ```
 
-Plenty of fine-tuning knobs exist beyond the above — run `.fly` for the full list: `boostspeed`, `interval`, `lookahead`, `arrive`, `descend`, `glideratio`, `groundy`, `takeoff`, `reroute`, `rerouteangle`, `pathclearance`, `landsearch`, `baritoneland`, `climbmargin`, `landcut`, `hoppitch`, `pass`, `passahead`.
+Many more fine-tuning knobs exist (the bounce dive/redeploy tuning, cruise economy, solver sim depth, reroute angles, landing search). Run `.fly` with no arguments for the full list — e.g. `boostspeed`, `lookahead`, `arrive`, `descend`, `glideratio`, `solver`, `simticks`, `reroute`, `landsearch`, `baritoneland`, `bouncedive`, `bouncedeploy`, `bounceredeployvy`, `setbackhold`.
