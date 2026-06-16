@@ -2,7 +2,48 @@
 
 Prefix: **none** in the terminal, `.` in Discord, `/` or `!` in-game (configurable). Aliases shown in parentheses. Each module's page has the full description + setup guide.
 
-For the **stock** ZenithProxy commands (`connect`, `disconnect`, `help`, `antiafk`, `autoeat`, `killaura`, `autototem`, `autoarmor`, `visualrange`, `spammer`, `autofish`, `playtime`, `stats`, `waypoints`, …) run `help`, or see the [2b2t.vc command wiki](https://wiki.2b2t.vc/Commands).
+For the full **stock** ZenithProxy command list (`antiafk`, `autoeat`, `killaura`, `autototem`, `autoarmor`, `visualrange`, `spammer`, `autofish`, `playtime`, `stats`, …) run `help`, or see the [2b2t.vc command wiki](https://wiki.2b2t.vc/Commands). The most-used base commands are below.
+
+## Base proxy commands
+
+The core commands you'll use day-to-day. See also **[Movement & Transport](Movement-and-Transport)** for the pathfinder, bubble columns, and boat details.
+
+```
+connect / disconnect (c / dc)     log the account in / out of the destination server
+status (s)                        release channel, connection state, modules
+help (h) [category|command]       list commands / show a command's usage
+reconnect                         disconnect + reconnect (2b2t queue-skip)
+server <ip> [port]                change the destination MC server
+inventory (inv) …                 show/move/drop items; open/withdraw/deposit containers
+waypoints add <id> <x> <y> <z>    save a coordinate (usable as a pathfinder goal: b goto <id>)
+```
+
+### Pathfinder / movement (`pathfinder`, `path`, `b`)
+
+Baritone pathfinder. Routes the bot on foot, mines/breaks/places, and follows players.
+
+```
+.b goto <x> <z> | goto <x> <y> <z> | goto <waypointId>
+.b follow [<player>] | thisway <blocks> | stop
+.b mine <block> | getTo <block> | clearArea <pos1> <pos2>
+.b break <x> <y> <z> | place <x> <y> <z> <item> | pickup [<item>]
+.b bubbledebug <x> <y> <z>        # dump the pathfinder's per-block view of a bubble-column shaft
+```
+
+**Bubble-column traversal (new):** the pathfinder now **enters, rides, and exits bubble columns** as first-class moves — soul-sand columns **up**, magma columns **down**. It's automatic: when a column lies on the route the planner uses it like any other move (no special command). The goal must be a solid standable block at the top of the column (you can't path *into* the column — the bubbles push you off). The lateral exit can overshoot slightly (a known polish item). Use `.b bubbledebug <x> <y> <z>` to diagnose a column that won't path (e.g. one fed by water held in with signs).
+
+### Boat control (`boat`)
+
+Open-water boat autopilot — a server-side port of Minecraft's boat physics; the bot drives a boat across water to a coordinate.
+
+```
+.boat mount                        right-click the nearest empty boat to seat the bot, then arm
+.boat goto <x> <z>                 autopilot: steer across open water to the coords, then stop
+.boat on/off
+.boat fwd | back | left | right | fwdleft | fwdright | stop   manual steering
+```
+
+Get within ~8 blocks of a boat, `.boat mount`, then `.boat goto <x> <z>`. **Open water only** — it steers toward the target and stops within a few blocks; it does not route around islands/land.
 
 ## [AquariusMiner](AquariusMiner) (`aqm`)
 

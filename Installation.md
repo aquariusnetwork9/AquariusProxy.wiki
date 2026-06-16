@@ -2,6 +2,8 @@
 
 AquariusProxy runs on **Java 21+**. It's a headless proxy: it opens a local Minecraft server you connect *through*, and logs your account into the destination server (2b2t by default).
 
+> ⚠️ **Java only — supported platforms & specs.** AquariusProxy is designed for and validated **only on the Java release channel** (the `.jar`, run on **Java 21+**) on **Windows, Ubuntu/Linux, and macOS**. The native GraalVM (`linux`) build and any other OS or runtime are **not tested or validated** — always use the Java jar / `java` channel. The JVM + ViaVersion need roughly **600 MB on top of the OS**, so run it on a host with **at least 1 GB of RAM (2 GB recommended)**. A 512 MB VPS is **not** enough.
+
 ## Get the jar
 
 **A. Build it (recommended for this fork)**

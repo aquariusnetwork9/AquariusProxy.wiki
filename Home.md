@@ -6,10 +6,13 @@ It keeps everything ZenithProxy does — an always-online account you can also l
 
 > AquariusProxy implements only the Minecraft network protocol (no rendering / lighting / world-gen). It reads, modifies, cancels, and injects packets in either direction. See the original [ZenithProxy](https://github.com/rfresh2/ZenithProxy) project for the proxy fundamentals and the [2b2t.vc wiki](https://wiki.2b2t.vc) for the full **stock** command reference.
 
+> ⚠️ **Java only.** AquariusProxy is validated **only on the Java release channel** (the `.jar`, Java 21+) on **Windows, Ubuntu/Linux, or macOS**, and needs **at least 1 GB of RAM** (a 512 MB VPS is not enough). The native `linux` build and other platforms are **not tested or validated**. See [Installation](Installation).
+
 ## Getting started
 
 - **[Installation](Installation)** — build or download, run, and the control surfaces (terminal / Discord / in-game)
 - **[Command Reference](Command-Reference)** — every command, grouped by module
+- **[Movement & Transport](Movement-and-Transport)** — pathfinder, bubble-column traversal, and boat autopilot
 - **[The ShiftClick / inventory fix](The-ShiftClick-Fix)** — why container automation works here
 - **[FAQ](FAQ)**
 

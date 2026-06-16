@@ -2,6 +2,7 @@
 
 - [Installation](Installation)
 - [Command Reference](Command-Reference)
+- [Movement & Transport](Movement-and-Transport)
 - [The ShiftClick fix](The-ShiftClick-Fix)
 - [FAQ](FAQ)
 
