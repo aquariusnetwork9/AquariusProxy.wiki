@@ -122,11 +122,13 @@ Get within ~8 blocks of a boat, `.boat mount`, then `.boat goto <x> <z>`. **Open
 
 ```
 .kitmaker on/off
-.km template <x> <y> <z>
+.km template <x> <y> <z>              # a PLACED shulker box read in place, OR a chest holding an example shulker
+.km template auto                     # auto-detect the nearest placed shulker box as the template (no coords)
 .km scanradius <n> | floorband <down> <up>
 .km match loose/smart/exact | enchantlevels on/off
-.km maxkits <n> | pauseplayer on/off | autodc on/off
-.km status
+.km maxkits <n> | partial on/off      # partial: build even if sources can't fully fill the kit
+.km pauseplayer on/off | autodc on/off
+.km status | panel
 ```
 
 ## [Regear](Regear) (`rg`)
