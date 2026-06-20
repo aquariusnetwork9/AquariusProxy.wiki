@@ -1,10 +1,17 @@
 **[AquariusProxy](Home)**
 
+- [What's New — 5.x Beta](Whats-New) 🧪
 - [Installation](Installation)
 - [Command Reference](Command-Reference)
 - [Movement & Transport](Movement-and-Transport)
 - [The ShiftClick fix](The-ShiftClick-Fix)
 - [FAQ](FAQ)
+
+**Remote control & access** 🧪 *(5.x beta)*
+
+- [Access Control (RBAC)](Access-Control)
+- [ProxyBridge](ProxyBridge)
+- [WhisperControl](WhisperControl)
 
 **Built-in modules**
 

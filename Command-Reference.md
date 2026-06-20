@@ -169,6 +169,50 @@ Get within ~8 blocks of a boat, `.boat mount`, then `.boat goto <x> <z>`. **Open
 .enc pauseplayer on/off | autodc on/off
 ```
 
+# Remote control & access 🧪 *(5.x beta)*
+
+Let a group share one bot. **Off by default** — see [What's New — 5.x Beta](Whats-New).
+
+## [WhisperControl](WhisperControl) (`wc`)
+
+Whisper verbs (in-game, e.g. `/w <bot> protect`): `protect`, `come [x z]`, `goto <x y z>`, `patrol`, `mine`, `stop`, `help`.
+
+```
+.whispercontrol on/off
+.wc followradius <blocks>         # protect leash + hostile-scan radius (default 32)
+.wc comethreshold <blocks>        # come/goto walk within this, fly beyond it (default 200)
+.wc killaura on/off               # protect also enables KillAura
+.wc chestplateswap on/off         # protect swaps elytra → chestplate in combat
+.wc goto <x> <y> <z>              # send the bot to coords (the off-chat path the mod uses)
+.wc patrol <x> <y> <z> <range>    # set the patrol preset
+.wc mine <x1> <z1> <x2> <z2> <minY> <maxY>   # set the mine preset
+.wc panel
+```
+
+## [Access Control / RBAC](Access-Control) (`perms`, admin-only)
+
+```
+.perms enable on/off | api on/off | status | reload | export
+.perms user list | add <name> [role] | role <name> <admin|operator|user|guest>
+.perms user grant <name> <perm> | deny <name> <perm> | ungrant <name> <perm> | undeny <name> <perm>
+.perms user mode <name> <control|spectate> | info <name> | remove <name>
+.perms token issue <name> | revoke <name> <index>
+.perms role list | group list
+.perms migrate [apply]            # migrate an existing whitelist → roles
+.perms panel
+```
+
+## [ProxyBridge](ProxyBridge) (client mod — `/pb`)
+
+These run in the **member's** Minecraft (the Fabric mod), not the proxy console.
+
+```
+/pb status | pull [bot] | goto <x> <y> <z> | cmd <command>
+/pb bots list | add <id> <url> <token> | del <id> | default <id> | ign <id> <ign> | pearlid <id> <pearlId> | cmd <id> <command>
+/pb admin [bot] | reportpos on/off | reportpos interval <ticks>
+/pb whisper on/off | bridgepull on/off | hud on/off | boxes on/off | xaero on/off
+```
+
 # Stash system
 
 Requires the data layer (Postgres + Redis). One-command localhost setup: `database stash setup` (or `.db stash on` + `.db on` to add it to an existing DB setup). See [Order System](OrderSystem).

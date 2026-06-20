@@ -8,8 +8,11 @@ It keeps everything ZenithProxy does — an always-online account you can also l
 
 > ⚠️ **Java only.** AquariusProxy is validated **only on the Java release channel** (the `.jar`, Java 21+) on **Windows, Ubuntu/Linux, or macOS**, and needs **at least 1 GB of RAM** (a 512 MB VPS is not enough). The native `linux` build and other platforms are **not tested or validated**. See [Installation](Installation).
 
+> 🧪 **New on the 5.x beta channel:** a permission system, a companion client mod, remote pearl pulls, and whisper commands — see **[What's New — 5.x Beta](Whats-New)**.
+
 ## Getting started
 
+- **[What's New — 5.x Beta](Whats-New)** 🧪 — everything added since the last stable release (4.1.0)
 - **[Installation](Installation)** — build or download, run, and the control surfaces (terminal / Discord / in-game)
 - **[Command Reference](Command-Reference)** — every command, grouped by module
 - **[Movement & Transport](Movement-and-Transport)** — pathfinder, bubble-column traversal, and boat autopilot
@@ -39,6 +42,16 @@ A stash-organisation bot + payment-gated order picker. See **[Order System](Orde
 | [StashScanner](StashScanner) | `.ss` | read-only stash census — walks storage, reads each shulker's contents, classifies it as a kit, snapshots to Postgres |
 | [OrderFiller](OrderFiller) | `.of` | pops a paid order, withdraws the reserved kit shulkers and deposits them into the order's outgoing chest, posts a manifest |
 | [Order System](OrderSystem) | `.order` | native order intake (catalog / stock / order / status), soft-hold + payment gate + Discord manifest |
+
+## Remote control & access 🧪 *(5.x beta)*
+
+Let a group share one bot, safely. See **[What's New — 5.x Beta](Whats-New)** for the full preview.
+
+| Feature | Command | What it does |
+| --- | --- | --- |
+| [Access Control (RBAC)](Access-Control) | `.perms` | role-based permissions + per-user API tokens that replace the owner/whitelist model |
+| [ProxyBridge](ProxyBridge) | (client mod) | companion Fabric mod — live waypoints, pearl-pull-anywhere, in-game admin GUI, off-chat `goto` |
+| [WhisperControl](WhisperControl) | `.wc` | authorized players whisper the bot to `protect` / `come` / `goto` / `patrol` / `mine` |
 
 ## What's different from ZenithProxy
 

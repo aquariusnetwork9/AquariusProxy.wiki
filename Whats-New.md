@@ -1,0 +1,71 @@
+# What's New — 5.x Beta Preview
+
+> 🧪 **Beta channel.** Everything on this page was added on the **5.x line**, after the last stable release (**4.1.0**). It is built and released as **beta prereleases** (`5.x+java.1.21.4`) but **not yet promoted to stable** — most of it ships **off by default**. To try it, run the **beta** channel (in the launcher pick *beta*, or `channel set java 1.21.4 pre`; see [Installation](Installation)). Some pieces are **not yet fully live-tested** — those are flagged below.
+
+The 5.x line turns AquariusProxy from "an automation bot you alone control" into "an automation bot you can safely let a **group** control" — a permission system, a companion client mod, remote pearl pulls, and a whisper command surface. Highlights:
+
+## 🔐 Access control (RBAC) — replaces the whitelist
+
+A full **role-based access control** system that replaces ZenithProxy's all-or-nothing owner/whitelist model. Per-user **roles** (`admin` ▸ `operator` ▸ `user` ▸ `guest`, hierarchical), **capability preset groups** (movement / travel / combat / crafting / automation), per-user grants & denies, and **hashed per-user API tokens**. It gates login (control vs spectator), every command, module toggles, and even movement/chat/interact. **Default-deny** — an unknown player gets nothing.
+
+Manage it from the `perms` command, a Discord panel (`perms panel`), or the in-game admin screen in the ProxyBridge mod. There's also a one-shot **whitelist → roles migration** (`perms migrate`).
+
+➡️ **[Access Control (RBAC)](Access-Control)** — full guide.
+
+## 🔌 ProxyBridge companion mod
+
+A separate **Fabric client mod** ([aquariusnetwork9/ProxyBridge](https://github.com/aquariusnetwork9/ProxyBridge)) that pairs with the proxy. It gives a member:
+
+- **Live waypoints** — the bot's PearlDrop empty stasis chambers stream to your client and render in-world + on a HUD list (and into **Xaero's Minimap**).
+- **Pearl pull from anywhere** — `/pb pull` or a keybind pulls your stasis pearl, over the instant bridge channel when you're connected through the proxy, or over the bot's HTTP API when you're out in the world.
+- **In-game RBAC admin screen** — `/pb admin` to manage roles/tokens without Discord.
+- **Position reporting** — `/pb reportpos on` lets a far-away commander be reached by `come`/`protect` (opt-in).
+- **Off-chat `goto`** *(new in 5.3)* — `/pb goto <x y z>` sends a destination to the bot over its API so the coordinates never touch chat.
+
+➡️ **[ProxyBridge](ProxyBridge)** — full guide.
+
+## 🗣️ WhisperControl — whisper the bot
+
+Authorized players **whisper the bot plain verbs** and it acts: **`protect`** (guard you, kill nearby hostiles, swap to a chestplate), **`come`**, **`goto`** (off-chat coordinates), **`patrol`**, **`mine`**, **`stop`**. `protect` and `goto` are **new in 5.3**.
+
+➡️ **[WhisperControl](WhisperControl)** — full guide.
+
+## 🪝 Pearl pull, anywhere
+
+Members with a `pearl.pull` token can pull their **own** stasis pearl without owner involvement:
+
+- **Over the bridge channel** (instant) when connected through the proxy, or **over the HTTP API** (`pearlpull`) from out in the world.
+- The ProxyBridge mod adds `/pb pull`, a **pull keybind**, and a `/w <bot> load` fast-path that reroutes to the API.
+- Self-scoped and RBAC-gated, so a member can only pull a pearl stored under their own name.
+
+## 📣 Discord & monitoring
+
+- **Members channel** — a read-only Discord feed members can watch.
+- **VisualRange notice** — a heads-up (with an optional coordinate toggle) when players enter the bot's visual range.
+
+## ✈️ ElytraPilot fixes (5.2.1)
+
+Two flight fixes for [ElytraPilot](ElytraPilot):
+
+- **Trip routing is now bot-relative** — `fly trip` measures distance from the **bot** to the target, not from spawn. A bot parked at a deep base now flies the short hop in, instead of nether-routing millions of blocks back through 0,0.
+- **Optimistic takeoff** — the takeoff rocket now fires inside the airborne window instead of waiting on a server round-trip, so flat-ground takeoffs stop missing under 2b2t latency.
+
+## 🧪 Experimental / under the hood
+
+- **AirPlace + AutoPortal** — an offhand-swap "place a block into thin air" primitive and an `AutoPortal` consumer that builds + lights a nether portal in front of the bot. **Groundwork only — no command, not auto-wired, not live-tested.** Listed for completeness; don't rely on it yet.
+
+---
+
+## Version history (since 4.1.0)
+
+| Version | Added |
+| --- | --- |
+| **5.3.0** | WhisperControl `protect` (replaces `follow`) + off-chat `goto` |
+| **5.2.2** | WhisperControl whisper commands (`follow`/`come`/`patrol`/`mine`) + cross-session position telemetry |
+| **5.2.1** | ElytraPilot fixes — bot-relative trip routing + optimistic takeoff |
+| **5.2.0** | Members Discord channel, VisualRange notice, instant pearl pull over the bridge |
+| **5.1.0** | RBAC promoted to mainline (beta) + ProxyBridge + AirPlace/AutoPortal, cut as a release |
+| **5.0.0** | RBAC system, ProxyBridge bridge, AirPlace foundation (dev line) |
+| *4.1.0* | *(last stable)* boat autopilot, bubble-column traversal, KitMaker fixes |
+
+> All 5.x releases are **prereleases** on the `+java.1.21.4` tag; the launcher's **beta** channel pulls the newest one. The **stable** channel stays on `4.1.0` until this line is promoted.
