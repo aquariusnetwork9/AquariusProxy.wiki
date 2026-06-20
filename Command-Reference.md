@@ -193,6 +193,7 @@ Whisper verbs (in-game, e.g. `/w <bot> protect`): `protect`, `come [x z]`, `goto
 
 ```
 .perms enable on/off | api on/off | status | reload | export
+.perms api host <ip> | port <n> | rpm <n>     # API bind address / port / per-token rate (0 = unlimited)
 .perms user list | add <name> [role] | role <name> <admin|operator|user|guest>
 .perms user grant <name> <perm> | deny <name> <perm> | ungrant <name> <perm> | undeny <name> <perm>
 .perms user mode <name> <control|spectate> | info <name> | remove <name>

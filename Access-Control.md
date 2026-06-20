@@ -54,7 +54,15 @@ RBAC ships a **token-authorized HTTP API** so out-of-world members (and the Prox
 - **`POST /command`** — runs a command **as the token's subject**, so all RBAC gating applies.
 - **`POST /position`** — a member's client reports its location (powers `come`/`protect` across sessions).
 
-> ⚠️ **Security.** The API is **bound to localhost by default** and a token is always required. If you expose it to members out in the world, put it **behind a firewall / VPN** or a reverse proxy — never bind it openly to `0.0.0.0`. Each token is hashed at rest, rate-limited, and every command call is audit-logged.
+Configure it with `perms api`:
+
+```
+perms api host <ip>     # bind address (default 127.0.0.1 = localhost-only)
+perms api port <n>      # listen port (default 2480)
+perms api rpm <n>       # rate limit, requests/min per token (0 = unlimited)
+```
+
+> ⚠️ **Security.** The API is **bound to localhost by default** and a token is always required. If you change `perms api host` to expose it to members out in the world, put it **behind a firewall / VPN** or a reverse proxy — never bind it openly to `0.0.0.0`. Each token is hashed at rest, rate-limited (`perms api rpm`), and every command call is audit-logged.
 
 ## Admin surfaces
 
@@ -93,6 +101,7 @@ The blacklist is ignored (default-deny already covers it). Migration is idempote
 ```
 perms enable <on/off>                 # master switch (off = legacy owner/whitelist behaviour)
 perms api <on/off>                    # the token-authed HTTP /command + /position server
+perms api host <ip> | port <n> | rpm <n>   # bind address / port / rate limit (0 = unlimited)
 perms status | reload | export
 perms user list
 perms user add <name> [role]
