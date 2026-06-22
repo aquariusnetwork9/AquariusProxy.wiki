@@ -30,3 +30,7 @@
 - [Order System](OrderSystem)
 - [StashScanner](StashScanner)
 - [OrderFiller](OrderFiller)
+
+**Extending**
+
+- [Plugin Development](Plugin-Development)
