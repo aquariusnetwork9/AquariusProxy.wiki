@@ -50,6 +50,25 @@ Two flight fixes for [ElytraPilot](ElytraPilot):
 - **Trip routing is now bot-relative** — `fly trip` measures distance from the **bot** to the target, not from spawn. A bot parked at a deep base now flies the short hop in, instead of nether-routing millions of blocks back through 0,0.
 - **Optimistic takeoff** — the takeoff rocket now fires inside the airborne window instead of waiting on a server round-trip, so flat-ground takeoffs stop missing under 2b2t latency.
 
+## 🛣️ Diagonal-highway e-bounce + fall recovery (5.5.0)
+
+More [ElytraPilot](ElytraPilot) highway work:
+
+- **Diagonal highways now bounce at full speed.** The no-firework e-bounce used a proportional nose-down dive tuned for the **cardinal** (N/S/E/W) highways; on a **diagonal** (NE/SE/SW/NW) it over-climbed and the server rubber-banded it down to a crawl (~4 b/s of mostly walking). On diagonals it now holds a **constant steep pitch**, so the apex stays low and the server accepts the flight — **~35 b/s, 0 setbacks, still no fireworks**, the same as the cardinals. Cardinal highways are unchanged. Auto-detected per direction; tune with `fly bounceconstdiag` / `fly bouncediagpitch`. *(Validated live on a diagonal highway.)*
+- **Falls recover back onto the road instead of aborting.** If the bot drops off the highway, or the obstacle passer can't route past a griefed section, it now **Baritone-paths back onto the road centerline at road level and resumes bouncing** instead of ending the flight. Only after several failed recoveries does it fall back to a graceful land-and-log-out. Tune with `fly recover` / `fly recoverepisodes` / `fly passattempts`. *(Built; not yet live-tested.)*
+
+## 🎒 Unified kit profiles (5.5.0)
+
+One editable place — `CONFIG.client.extra.kits` plus the new **`kit`** command — for **every** gear flow's "kit": which shulker to pull, what to equip, the pull mode, and the flight-checklist contents. Each flow points at a profile **by name**:
+
+- **Spawn / combat regear** → `regear profile <name>`
+- **Nether-flight gear-up** → `fly flightkit <name>`
+- **E-bounce elytra resupply** → `fly ebouncekit <name>`
+
+Manage them with `kit list` / `kit add <name>` / `kit del <name>` / `kit <name> <field> <value>` (or edit `config.json` directly). **Opt-in** — assignments are blank by default, so existing setups keep their exact current behavior until you point a flow at a profile. *(Built; not yet live-tested.)*
+
+➡️ **[Regear](Regear)** · **[ElytraPilot](ElytraPilot)** — full guides.
+
 ## 🧪 Experimental / under the hood
 
 - **AirPlace + AutoPortal** — an offhand-swap "place a block into thin air" primitive and an `AutoPortal` consumer that builds + lights a nether portal in front of the bot. **Groundwork only — no command, not auto-wired, not live-tested.** Listed for completeness; don't rely on it yet.
@@ -60,6 +79,8 @@ Two flight fixes for [ElytraPilot](ElytraPilot):
 
 | Version | Added |
 | --- | --- |
+| **5.5.0** | Diagonal-highway e-bounce fix (constant-pitch) + fall recovery + unified kit profiles |
+| **5.4.0** | WhisperControl `protect` chase-to-melee + wander, AutoBow ranged combat, native-build/CI fixes |
 | **5.3.0** | WhisperControl `protect` (replaces `follow`) + off-chat `goto` |
 | **5.2.2** | WhisperControl whisper commands (`follow`/`come`/`patrol`/`mine`) + cross-session position telemetry |
 | **5.2.1** | ElytraPilot fixes — bot-relative trip routing + optimistic takeoff |
