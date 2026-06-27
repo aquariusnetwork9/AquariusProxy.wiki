@@ -42,6 +42,25 @@ For open-nether travel (not a highway), a per-tick **physics-simulation solver**
 .fly trip off                # cancel an in-progress trip
 ```
 
+## Pitstop & goal stop *(5.8.0)*
+
+The pilot can **stop at a programmed goal to log out and/or anchor its respawn point** — at an intermediate **pitstop** along the way, and/or at the flight's **ultimate goal**. The two behaviours are independent and both default **off**.
+
+- **Logout stop** — on arrival it lands, logs out, and (optionally) logs back in after a timer. The timer is **optional**: with no timer (`timer off`) it stays logged out for a manual reconnect. A trip resumes toward its destination automatically on relogin.
+- **Set-spawn** — on arrival it anchors a respawn point: places + sets a **bed** in the overworld, or a **respawn anchor charged with glowstone** in the nether. **Best-effort** — if it can't (no bed/anchor/glowstone, or nowhere flat to place), it warns and still logs out. `relogonfail off` keeps the bot logged out on a *failed* spawn-set, so it never returns to an unanchored spot.
+
+The **pitstop** is a geofenced coordinate (`fly pitstop at <x> <z>`): when the bot flies within `radius` of it (in the matching dimension) it runs the stop, then continues to the ultimate goal. The **goal** stop runs once at the true final destination — for a standalone `fly to`, or once at the end of a `fly trip` (never at an intermediate leg).
+
+```
+.fly pitstop at <x> <z>          # program the intermediate stop (uses the current dimension)
+.fly pitstop logout on            # log out on arrival; relogin after the timer
+.fly pitstop setspawn on          # set a bed / charged respawn anchor on arrival
+.fly pitstop timer <min> | off    # relogin delay (off / 0 = stay logged out)
+.fly goal logout on | setspawn on | timer <min>|off   # the same, at the ultimate destination
+```
+
+> 🧪 New in 5.8.0, **off by default — not yet live-tested.** The bed/anchor spawn-set and the relogin timing especially warrant a supervised first run.
+
 ## Setup guide
 
 1. Wear an elytra. For climb/glide travel, put a stack (or several) of firework rockets in the hotbar. For self-sustaining bounce hauls, add spare elytras (hotbar for seamless swaps) and, optionally, a carried ender chest + silk-touch pickaxe + a kit shulker of elytras in ender storage with `.fly resupply on`.
@@ -64,6 +83,8 @@ For open-nether travel (not a highway), a per-tick **physics-simulation solver**
 .fly native on/off | maxflight <ticks> | seed <n>   # native nether-pathfinder routing
 .fly swap on/off | swapdur <n> | sparedur <n>       # mid-flight elytra swap
 .fly resupply on/off | resupplyspares <n> | resupplycount <n>   # ender-chest elytra resupply
+.fly pitstop at <x> <z> | logout on/off | setspawn on/off | timer <min>|off | nether on/off | radius <n> | relogonfail on/off | off
+.fly goal logout on/off | setspawn on/off | timer <min>|off | relogonfail on/off   # log out / set spawn at the destination
 .fly ceiling <y> | floor <y> | glidepitch <deg> | climbpitch <deg>   # climb/glide profile
 .fly nethercruise <y> | netherceiling <y> | netherfrontier <slow> <hold>
 ```

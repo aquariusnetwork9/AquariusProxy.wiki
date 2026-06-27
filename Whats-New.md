@@ -69,6 +69,21 @@ Manage them with `kit list` / `kit add <name>` / `kit del <name>` / `kit <name> 
 
 ➡️ **[Regear](Regear)** · **[ElytraPilot](ElytraPilot)** — full guides.
 
+## 🛑 ElytraPilot pitstop & goal stop (5.8.0)
+
+[ElytraPilot](ElytraPilot) can now **stop at a programmed goal to log out and/or anchor its respawn point** — at an intermediate **pitstop** along the route, and/or at the trip's **ultimate destination**. Two independent, off-by-default behaviours that can also run together:
+
+- **Logout stop** with an **optional** relogin timer — no timer (`timer off`) means it stays logged out for a manual reconnect; a trip resumes toward its destination automatically on relogin.
+- **Set-spawn** — places + sets a **bed** in the overworld, or a **glowstone-charged respawn anchor** in the nether. **Best-effort**: if it can't, it warns and still logs out. `relogonfail off` keeps the bot logged out on a *failed* spawn-set, so it never returns to an unanchored spot.
+
+`fly pitstop at <x> <z>` arms the geofenced intermediate stop; `fly goal …` configures the same at the final destination. *(Built; not yet live-tested.)*
+
+➡️ **[ElytraPilot](ElytraPilot)** — full guide.
+
+## 🛰️ Live control plane & dashboard (5.6.0 – 5.7.0)
+
+The proxy gained a **read-only viewer feed** (a live 2D map + a fullbright POV, streamed ~20 Hz) and a **control-plane API** (live module toggles, vitals, command runner, and `GET/POST /control/config` for live config editing). These power the **[Aquarius Bot Manager](https://github.com/aquariusnetwork9/Aquarius-Bot-Manager)** dashboard, which drives a bot's modules and watches it on a map from the browser. Also landed in this window: an experimental **HighwayBuilder** (auto obsidian-road builder) and a **Litematica** schematic auto-builder, and nether **grief-hardening** became intrinsic to ElytraPilot (no master on/off gate).
+
 ## 🧪 Experimental / under the hood
 
 - **AirPlace + AutoPortal** — an offhand-swap "place a block into thin air" primitive and an `AutoPortal` consumer that builds + lights a nether portal in front of the bot. **Groundwork only — no command, not auto-wired, not live-tested.** Listed for completeness; don't rely on it yet.
@@ -79,6 +94,9 @@ Manage them with `kit list` / `kit add <name>` / `kit del <name>` / `kit <name> 
 
 | Version | Added |
 | --- | --- |
+| **5.8.0** | ElytraPilot pitstop & goal stop — logout + bed/respawn-anchor set-spawn at an intermediate or final goal |
+| **5.7.0** | Control-plane config API (`GET/POST /control/config`) for live config editing from the dashboard |
+| **5.6.0** | Live map + POV viewer feed and control-plane API (power the bot-manager dashboard); experimental HighwayBuilder + Litematica auto-build; intrinsic nether grief-hardening |
 | **5.5.0** | Diagonal-highway e-bounce fix (constant-pitch) + fall recovery + unified kit profiles |
 | **5.4.0** | WhisperControl `protect` chase-to-melee + wander, AutoBow ranged combat, native-build/CI fixes |
 | **5.3.0** | WhisperControl `protect` (replaces `follow`) + off-chat `goto` |

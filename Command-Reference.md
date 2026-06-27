@@ -151,7 +151,9 @@ Get within ~8 blocks of a boat, `.boat mount`, then `.boat goto <x> <z>`. **Open
 .fly resupply on/off | resupplyspares <n> | resupplycount <n>   # ender-chest elytra resupply
 .fly ceiling <y> | floor <y> | glidepitch <deg> | climbpitch <deg>
 .fly swap on/off | swapdur <n> | sparedur <n>
-.fly nethercruise <y> | netherceiling <y> | netherpath on/off | netherfrontier <slow> <hold>
+.fly pitstop at <x> <z> | logout on/off | setspawn on/off | timer <min>|off | nether on/off | radius <n> | relogonfail on/off | off
+.fly goal logout on/off | setspawn on/off | timer <min>|off | relogonfail on/off   # log out / set spawn at the destination
+.fly nethercruise <y> | netherceiling <y> | netherfrontier <slow> <hold>
 # + boostspeed, interval, lookahead, arrive, descend, glideratio, groundy, takeoff, solver,
 #   simticks, reroute, landsearch, baritoneland, bouncedive, bouncedeploy, pass — run `.fly`
 ```
