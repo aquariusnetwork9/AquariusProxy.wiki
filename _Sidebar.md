@@ -5,6 +5,7 @@
 - [Command Reference](Command-Reference)
 - [Movement & Transport](Movement-and-Transport)
 - [The ShiftClick fix](The-ShiftClick-Fix)
+- [Notifications (ntfy)](Notifications)
 - [FAQ](FAQ)
 
 **Remote control & access** 🧪 *(5.x beta)*

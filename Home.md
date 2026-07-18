@@ -17,6 +17,7 @@ It keeps everything ZenithProxy does — an always-online account you can also l
 - **[Command Reference](Command-Reference)** — every command, grouped by module
 - **[Movement & Transport](Movement-and-Transport)** — pathfinder, bubble-column traversal, and boat autopilot
 - **[The ShiftClick / inventory fix](The-ShiftClick-Fix)** — why container automation works here
+- **[Notifications (ntfy)](Notifications)** — push alerts for visual range / connection state straight to your phone, no Discord required
 - **[Plugin Development](Plugin-Development)** — write your own modules & commands as a drop-in plugin jar
 - **[FAQ](FAQ)**
 
