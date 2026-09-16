@@ -17,7 +17,7 @@ java -jar build/libs/AquariusProxy.jar
 
 **B. Download it** — grab `AquariusProxy.jar` from the [Releases](https://github.com/aquariusnetwork9/AquariusProxy/releases) page and `java -jar AquariusProxy.jar`.
 
-On first start it generates `config.json` and `launch_config.json` in the working directory and opens a server on `localhost:25565`. Connect with a Minecraft 1.21.4 client (any version via ViaVersion), or drive it from the terminal / Discord. Use the `connect` command to log the bot into the destination server.
+On first start it generates `config.json` and `launch_config.json` in the working directory and opens a server on `localhost:25565`. Connect with a Minecraft 1.21.4 client (any version via ViaVersion), or drive it from the terminal / Discord. Use the `connect` command to log the bot into the destination server. Running a cracked account into 6b6t? See **[6b6t support](6b6t-Support)** 🧪 for the account setup and what's different there.
 
 ## Control surfaces
 

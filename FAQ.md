@@ -28,6 +28,14 @@ That's the exact bug the [ShiftClick fix](The-ShiftClick-Fix) addresses — make
 
 The `java` release channel still supports the plugin SDK. But the headline AquariusProxy modules are **native built-ins** (no plugin jars), so most things you'd want a plugin for are already included.
 
+### Does this work on servers other than 2b2t?
+
+Yes — the proxy is protocol-level and server-agnostic by default. 6b6t additionally has **purpose
+-built support** 🧪 (cracked accounts, its auth-lobby/PicoLimbo login relay, whitelist-gated `/tpa`
+auto-accept, and a hover-flight elytra mode that doesn't need 2b2t's e-bounce protocol pin) — see
+[6b6t support](6b6t-Support). It's new and not yet live-tested. `/home`-based homes aren't
+supported on 6b6t right now — 6b6t replaced the text command with an in-game GUI.
+
 ### Is this against the rules / will I get banned?
 
 AquariusProxy is for anarchy servers like 2b2t that permit automation. As with any bot, use your own judgement and accounts. The proxy implements only the network protocol — it can't do anything a vanilla client packet stream couldn't.

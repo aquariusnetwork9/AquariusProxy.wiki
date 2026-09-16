@@ -147,6 +147,7 @@ Get within ~8 blocks of a boat, `.boat mount`, then `.boat goto <x> <z>`. **Open
 .fly trip <x> <z> [y] | trip nether <x> <z> | trip highways on/off | trip off
 .fly highway <N/S/E/W/NE/SE/NW/SW>
 .fly ebounce on/off | road <y> | maxspeed <bps> | restart
+.fly hover on/off                                          # 6b6t-native hover flight — see 6b6t support
 .fly native on/off | maxflight <ticks> | seed <n>          # native nether-pathfinder routing
 .fly resupply on/off | resupplyspares <n> | resupplycount <n>   # ender-chest elytra resupply
 .fly ceiling <y> | floor <y> | glidepitch <deg> | climbpitch <deg>
@@ -214,6 +215,18 @@ These run in the **member's** Minecraft (the Fabric mod), not the proxy console.
 /pb bots list | add <id> <url> <token> | del <id> | default <id> | ign <id> <ign> | pearlid <id> <pearlId> | cmd <id> <command>
 /pb admin [bot] | reportpos on/off | reportpos interval <ticks>
 /pb whisper on/off | bridgepull on/off | hud on/off | boxes on/off | xaero on/off
+```
+
+# 6b6t support 🧪 *(new)*
+
+Only active when the destination server is `6b6t.org`. See **[6b6t support](6b6t-Support)** for the
+full writeup (cracked-account setup, the login relay, PicoLimbo). The hover-flight mode is part of
+[ElytraPilot](ElytraPilot) (`.fly hover on/off`, above).
+
+```
+unsupported auth type offline               # cracked account (no password/email needed)
+unsupported auth offlineUsername <name>
+sixb6ttpa add <name> | del <name> | list    # whitelist for /tpa auto-accept ("/tpy <name>")
 ```
 
 # Stash system

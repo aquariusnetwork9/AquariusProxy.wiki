@@ -1,6 +1,6 @@
 # AquariusProxy
 
-A headless Minecraft proxy/bot for [2b2t.org](https://www.2b2t.org/) (works on any server), built as a fork of [ZenithProxy](https://github.com/rfresh2/ZenithProxy) by rfresh2.
+A headless Minecraft proxy/bot originally built around [2b2t.org](https://www.2b2t.org/), built as a fork of [ZenithProxy](https://github.com/rfresh2/ZenithProxy) by rfresh2. It also now has purpose-built [6b6t support](6b6t-Support) 🧪 (cracked accounts, its login-lobby relay, `/tpa` auto-accept, and a 6b6t-native elytra hover flight) alongside the original 2b2t modules — see below for what's specific to each.
 
 It keeps everything ZenithProxy does — an always-online account you can also log into and control in-game, driven remotely from Discord, a terminal, or in-game chat — and adds a fix to the inventory engine plus a set of **native built-in automation modules** (no plugin jars to manage).
 
@@ -10,9 +10,12 @@ It keeps everything ZenithProxy does — an always-online account you can also l
 
 > 🧪 **New on the 5.x beta channel:** a permission system, a companion client mod, remote pearl pulls, and whisper commands — see **[What's New — 5.x Beta](Whats-New)**.
 
+> 🧪 **New: [6b6t support](6b6t-Support)** — cracked accounts, the auth-lobby/PicoLimbo login relay, whitelist-gated `/tpa` auto-accept, and a 6b6t-native elytra hover-flight mode. Not yet live-tested — see the page for details.
+
 ## Getting started
 
 - **[What's New — 5.x Beta](Whats-New)** 🧪 — everything added since the last stable release (4.1.0)
+- **[6b6t support](6b6t-Support)** 🧪 — cracked login, the login-lobby relay, TPA auto-accept, hover flight
 - **[Installation](Installation)** — build or download, run, and the control surfaces (terminal / Discord / in-game)
 - **[Command Reference](Command-Reference)** — every command, grouped by module
 - **[Movement & Transport](Movement-and-Transport)** — pathfinder, bubble-column traversal, and boat autopilot
@@ -32,7 +35,7 @@ It keeps everything ZenithProxy does — an always-online account you can also l
 | [PearlDrop](PearlDrop) | `.pd` | throws ender pearls **into** stasis chambers (the deposit side of PearlPlus) |
 | [KitMaker](KitMaker) | `.km` | mass-produces filled kit shulkers from a template shulker |
 | [Regear](Regear) | `.rg` | one-shot resupply: pulls a kit shulker from an ender chest and gears up |
-| [ElytraPilot](ElytraPilot) | `.fly` | autopilot elytra flight — validated no-firework highway bounce, physics-solver nether flight, overworld trip planner |
+| [ElytraPilot](ElytraPilot) | `.fly` | autopilot elytra flight — validated no-firework highway bounce, physics-solver nether flight, overworld trip planner, and a new 6b6t hover-flight mode 🧪 |
 | [Enchanter](Enchanter) | `.enc` | auto-builds max-template gear in an anvil station via the cheapest anvil order |
 
 ### Stash system (Postgres + Redis)

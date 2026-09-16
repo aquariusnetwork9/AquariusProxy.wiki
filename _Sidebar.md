@@ -8,6 +8,10 @@
 - [Notifications (ntfy)](Notifications)
 - [FAQ](FAQ)
 
+**6b6t support** 🧪 *(new)*
+
+- [6b6t support](6b6t-Support)
+
 **Remote control & access** 🧪 *(5.x beta)*
 
 - [Access Control (RBAC)](Access-Control)

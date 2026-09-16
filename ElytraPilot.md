@@ -42,6 +42,28 @@ For open-nether travel (not a highway), a per-tick **physics-simulation solver**
 .fly trip off                # cancel an in-progress trip
 ```
 
+## Hover flight (6b6t)
+
+A 6b6t-native alternative to the e-bounce above, which is protocol-765-pinned and tuned for 2b2t's
+anti-cheat specifically. Once a real elytra takeoff is confirmed by the server's own gliding flag,
+every tick asserts an absolute target position directly instead of simulating physics — travel at
+any chosen speed, **including a dead stop (a true hover)**, at zero firework cost. The server drops
+the gliding flag periodically even mid-hover; that's routine, not a failure, and gets redeployed
+automatically.
+
+Goes through a normal takeoff (unlike e-bounce, which skips straight to its own ground relaunch),
+then holds whatever altitude that takeoff left it at — there's no vertical control yet, and it
+doesn't auto-land on arrival (`fly toggle off` / `fly restart` stop and restart a leg). See **[6b6t
+support](6b6t-Support)** for the rest of what's 6b6t-specific.
+
+```
+fly hover on                 # arm hover-flight mode instead of e-bounce/cruise
+fly to <x> <z>                # point-to-point at takeoff altitude, then hovers in place on arrival
+```
+
+> 🧪 **New — not yet live-tested against 6b6t.** Unlike the three validated capabilities above,
+> this hasn't flown live yet. Supervise a first run.
+
 ## Pitstop & goal stop *(5.8.0)*
 
 The pilot can **stop at a programmed goal to log out and/or anchor its respawn point** — at an intermediate **pitstop** along the way, and/or at the flight's **ultimate goal**. The two behaviours are independent and both default **off**.
