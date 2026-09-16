@@ -28,15 +28,13 @@ The account's identity (UUID) is generated the standard offline-mode way
 server side already uses for players connecting to *it*.
 
 6b6t also gates a fresh cracked login behind its own in-game password (separate from any Microsoft
-credentials), sent as `/login <password>` in the auth lobby. There's no command for this setting
-yet — stop the proxy, set `authentication.crackedLoginPassword` in `config.json`, restart:
+credentials). The auth lobby prompts for it in chat ("please login with the command: /login
+&lt;password&gt;"); AquariusProxy detects that prompt and sends `/login <password>` on its own —
+set the password once, from the terminal only (never Discord/in-game, and the input is redacted
+from Discord command logging the same way `auth password` is for MSA):
 
-```json
-"authentication": {
-  "accountType": "offline",
-  "username": "<name>",
-  "crackedLoginPassword": "<password>"
-}
+```
+unsupported auth crackedLoginPassword <password>
 ```
 
 This only matters for `accountType: offline` — premium/MSA logins are unaffected.

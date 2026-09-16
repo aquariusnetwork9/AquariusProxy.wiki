@@ -224,9 +224,10 @@ full writeup (cracked-account setup, the login relay, PicoLimbo). The hover-flig
 [ElytraPilot](ElytraPilot) (`.fly hover on/off`, above).
 
 ```
-unsupported auth type offline               # cracked account (no password/email needed)
+unsupported auth type offline                    # cracked account (no Microsoft email/password needed)
 unsupported auth offlineUsername <name>
-sixb6ttpa add <name> | del <name> | list    # whitelist for /tpa auto-accept ("/tpy <name>")
+unsupported auth crackedLoginPassword <password> # 6b6t's own /login password (terminal only)
+sixb6ttpa add <name> | del <name> | list         # whitelist for /tpa auto-accept ("/tpy <name>")
 ```
 
 # Stash system
