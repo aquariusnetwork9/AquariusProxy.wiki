@@ -1,6 +1,6 @@
 # Access Control (RBAC)
 
-> 🧪 **Beta preview — 5.x line, off by default.** Access control replaces ZenithProxy's owner/whitelist model with role-based permissions. It is **inert until you turn it on** (`perms enable on`); with it off, behaviour is exactly the legacy owner-or-whitelist model. Built and released on the beta channel, **not yet promoted to stable** and **not yet fully live-tested end-to-end**.
+> **Off by default.** Access control replaces ZenithProxy's owner/whitelist model with role-based permissions. It is **inert until you turn it on** (`perms enable on`); with it off, behaviour is exactly the legacy owner-or-whitelist model. ⚠️ Not yet fully live-tested end-to-end.
 
 Stock ZenithProxy is all-or-nothing: you're the account owner (or whitelisted) and can do everything, or you can't connect. **Access control (RBAC)** replaces that with **roles + granular permissions + per-user API tokens**, so you can let a group share one bot — each person limited to exactly what you allow.
 

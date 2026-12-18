@@ -1,6 +1,6 @@
 **[AquariusProxy](Home)**
 
-- [What's New — 5.x Beta](Whats-New) 🧪
+- [What's New](Whats-New)
 - [Installation](Installation)
 - [Command Reference](Command-Reference)
 - [Movement & Transport](Movement-and-Transport)
@@ -12,7 +12,7 @@
 
 - [6b6t support](6b6t-Support)
 
-**Remote control & access** 🧪 *(5.x beta)*
+**Remote control & access**
 
 - [Access Control (RBAC)](Access-Control)
 - [ProxyBridge](ProxyBridge)
@@ -29,6 +29,7 @@
 - [Regear](Regear)
 - [ElytraPilot](ElytraPilot)
 - [Enchanter](Enchanter)
+- [Sentry & World Saver](Built-in-Plugins)
 
 **Stash system**
 

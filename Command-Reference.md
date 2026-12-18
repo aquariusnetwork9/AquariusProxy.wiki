@@ -103,7 +103,22 @@ Get within ~8 blocks of a boat, `.boat mount`, then `.boat goto <x> <z>`. **Open
 .pp returnpos on/off | strict on/off
 .pp autodetect on/off | autodetect temp on/off | distancecheck on/off | autodefault on/off
 .pp whitelist on/off | add | remove | clear | list
-.pp droppearlafterload on/off
+.pp droppearlafterload on/off | loadcommand <word> | debug true/false
+.pp set-restock-container <x> <y> <z> | set-restock-container clear
+
+ppApi on/off | port <port> | bindHost <host>            # PearlPlus web API
+ppApi user add|reset|remove <playerName> | user list
+ppApi auth <token>|regenerate | masterToken on/off | selfService on/off | selfService cooldown <minutes>
+ppApi rateLimiter on/off | rateLimiter requestsPerMinute <requestCount>
+```
+
+## [Built-in plugins](Built-in-Plugins) (`sentry`, `worldsaver`)
+
+```
+sentry on/off | status | recent [count] | player <name> [count]
+sentry zone add <name> <radius> | zone add <name> <x1> <z1> <x2> <z2> | zone del <name> | zone list
+sentry alerts on/off | channel <id>|off | webhook <url>|off | test
+worldsaver on/off | status | save | name <name>|auto | interval <seconds>
 ```
 
 ## [PearlDrop](PearlDrop) (`pd`)
@@ -143,10 +158,11 @@ Get within ~8 blocks of a boat, `.boat mount`, then `.boat goto <x> <z>`. **Open
 
 ```
 .elytrapilot on/off
-.fly to <x> <z> | heading <degrees>
+.fly to <x> <z> | heading <yaw>                          # yaw: 0 south, 90 west, 180 north, -90 east
 .fly trip <x> <z> [y] | trip nether <x> <z> | trip highways on/off | trip off
 .fly highway <N/S/E/W/NE/SE/NW/SW>
 .fly ebounce on/off | road <y> | maxspeed <bps> | restart
+.fly bouncestyle jumptoggle|legacy | bouncepitchmode optimal|fixed | bouncefixedpitch <deg> | bounceedgedeploy on/off | bouncedebug on/off
 .fly hover on/off                                          # 6b6t-native hover flight — see 6b6t support
 .fly native on/off | maxflight <ticks> | seed <n>          # native nether-pathfinder routing
 .fly resupply on/off | resupplyspares <n> | resupplycount <n>   # ender-chest elytra resupply
@@ -172,9 +188,9 @@ Get within ~8 blocks of a boat, `.boat mount`, then `.boat goto <x> <z>`. **Open
 .enc pauseplayer on/off | autodc on/off
 ```
 
-# Remote control & access 🧪 *(5.x beta)*
+# Remote control & access
 
-Let a group share one bot. **Off by default** — see [What's New — 5.x Beta](Whats-New).
+Let a group share one bot. **Off by default** — see [What's New](Whats-New).
 
 ## [WhisperControl](WhisperControl) (`wc`)
 

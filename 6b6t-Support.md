@@ -76,8 +76,8 @@ never *initiates* a teleport to someone else.
 
 ## Elytra hover flight
 
-A 6b6t-native alternative to [ElytraPilot](ElytraPilot)'s e-bounce (which needs a 2b2t-specific
-ViaVersion protocol pin and has no reason to work here). See **[ElytraPilot § Hover flight
+A 6b6t-native alternative to [ElytraPilot](ElytraPilot)'s e-bounce (which is tuned for 2b2t's
+anti-cheat). See **[ElytraPilot § Hover flight
 (6b6t)](ElytraPilot#hover-flight-6b6t)** for the full writeup — short version: real takeoff, then
 direct per-tick position control instead of simulated physics, so it can travel at any speed
 including a dead stop (a true hover) at zero firework cost.

@@ -1,6 +1,6 @@
 # WhisperControl — whisper the bot to protect, come, go, patrol, mine
 
-> 🧪 **Beta preview — ships in 5.3 (Java beta channel).** WhisperControl is part of the 5.x beta line and is **off by default**; it is not yet in the stable `4.1.0` release. To try it, run the beta channel (see [Installation](Installation)). The `protect` and `goto` verbs below are **new in 5.3**.
+> **Off by default.** WhisperControl has been in AquariusProxy since 5.2.2; the `protect` and `goto` verbs were added in 5.3.
 
 **WhisperControl** lets authorized players **whisper the bot plain verbs** and it acts — no Discord, no terminal, no command prefix. It doesn't re-implement movement or combat; it wires together modules the proxy already has (the Baritone pathfinder, KillAura, [ElytraPilot](ElytraPilot), SpawnPatrol, [AquariusMiner](AquariusMiner)).
 

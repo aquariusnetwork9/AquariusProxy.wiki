@@ -32,7 +32,7 @@ The `java` release channel still supports the plugin SDK. But the headline Aquar
 
 Yes — the proxy is protocol-level and server-agnostic by default. 6b6t additionally has **purpose
 -built support** 🧪 (cracked accounts, its auth-lobby/PicoLimbo login relay, whitelist-gated `/tpa`
-auto-accept, and a hover-flight elytra mode that doesn't need 2b2t's e-bounce protocol pin) — see
+auto-accept, and a hover-flight elytra mode for 6b6t) — see
 [6b6t support](6b6t-Support). It's new and not yet live-tested. `/home`-based homes aren't
 supported on 6b6t right now — 6b6t replaced the text command with an in-game GUI.
 

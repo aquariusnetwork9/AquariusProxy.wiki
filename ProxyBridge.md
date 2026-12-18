@@ -1,6 +1,6 @@
 # ProxyBridge — companion client mod
 
-> 🧪 **Beta preview — pairs with the 5.x line.** ProxyBridge is a separate **Fabric client mod** that the bot's members install in their own Minecraft. Repo + downloads: **[github.com/aquariusnetwork9/ProxyBridge](https://github.com/aquariusnetwork9/ProxyBridge)** (MC 1.21.4, Fabric, Java 21). Built but **not yet fully live-tested** in-world.
+> ProxyBridge is a separate **Fabric client mod** that the bot's members install in their own Minecraft. Repo + downloads: **[github.com/aquariusnetwork9/ProxyBridge](https://github.com/aquariusnetwork9/ProxyBridge)** (MC 1.21.4, Fabric, Java 21). Built but **not yet fully live-tested** in-world.
 
 ProxyBridge is the **client half** of AquariusProxy. It talks to a bot two ways: a plugin channel (`proxybridge:main`) when you're connected **through** the proxy, and the bot's **HTTP command API** (token-authed, gated by [Access Control](Access-Control)) when you're out in the world. Think of it as a stripped-down, in-game Discord for the bot — commands and feedback, governed by your RBAC role.
 
