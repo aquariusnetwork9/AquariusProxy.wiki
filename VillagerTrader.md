@@ -1,44 +1,16 @@
-# VillagerTrader — automatic trading
+# VillagerTrader
 
-Fully automatic villager trading baked in from the [ZenithProxyVillagerTrader 2.0.3](https://github.com/rfresh2/ZenithProxyVillagerTrader) plugin (by rfresh2). It runs your configured trades one at a time, continuously.
+Trades with villagers for you, nonstop: it refills the items you pay with from a chest, trades, and puts what it bought into another chest. Based on rfresh2's [VillagerTrader](https://github.com/rfresh2/ZenithProxyVillagerTrader).
 
-Command: `.trader`.
+Command: `.trader`
 
-## What it does
+## Set it up
 
-Per trade, the loop:
+1. Build a **compact** trading hall. The bot only trades with villagers it can see; it won't go looking.
+2. Place a chest for what you pay with (for example emeralds) and a chest for what you buy. Hoppers keep them going.
+3. Add a trade: `.trader add <name> <profession> <pay item> <buy item> <pay chest x y z> <buy chest x y z>`. For trades with two pay items, list both items and both chests.
+4. Turn it on: `.trader on`. Check with `.trader list`.
 
-1. **Restocks** trade inputs from a chest when they run low (crafts emerald blocks into emeralds as needed).
-2. **Trades** with the nearest villager of the configured profession (shift-click bulk trading, or one-at-a-time for enchanted books to avoid buying the wrong book).
-3. **Stores** the bought output into a chest when it accumulates.
-4. Optional **post-trade storage** (return leftovers to restock or an overflow chest).
+It crafts emerald blocks back into emeralds when it needs to, and for enchanted books it can buy only the enchantment you want. `.trader set help` lists the per-trade options (price caps, restock amounts, enchantment filters, where leftovers go).
 
-Supports one- or two-input trades, per-trade price caps, restock thresholds/amounts, enchantment filters (only buy a book if it has the desired enchant at the desired level), and Discord trade-completion notifications.
-
-> Tip: this is the natural way to mass-produce the single-enchant books the [Enchanter](Enchanter) consumes.
-
-## Setup guide
-
-1. Build a **compact** villager trading hall (the bot only trades villagers within render distance — it won't go searching).
-2. Place restock chests (inputs) and store chests (outputs); a hopper feed/drain makes it continuous.
-3. Add a trade:
-   - One input: `.trader add <id> <profession> <inputItem> <outputItem> <inputChestPos> <outputChestPos>`
-   - Two inputs: `.trader add <id> <profession> <input1> <input2> <outputItem> <input1ChestPos> <input2ChestPos> <outputChestPos>`
-4. Tune it via `.trader set help` (prices, restock thresholds, enchantment filters, post-trade storage).
-5. Start: `.trader on`. Review with `.trader list`.
-
-## Commands
-
-```
-.trader on/off
-.trader add <id> <profession> <inputItem1> <outputItem> <inputItem1ChestPos> <outputChestPos>
-.trader add <id> <profession> <inputItem1> <inputItem2> <outputItem> <input1ChestPos> <input2ChestPos> <outputChestPos>
-.trader del <id>
-.trader clear
-.trader list
-.trader set help                      # prints all per-trade setting subcommands
-.trader waitForInteractTimeout <ticks>
-.trader logTradeStatusToDiscord on/off
-```
-
-`.trader set help` covers: per-trade `on/off`, `profession`, `inputItem1/2`, `outputItem`, `inputItem1/2Chest`, `outputChest`, `maxInput1/2PerTrade`, `inputItem1/2RestockStacks`, `inputItem1/2RestockCountThreshold`, `outputItemStoreCountThreshold`, `outputEnchants add/del/clear/list`, `postTradeStore <none/to_restock/to_overflow>`, and `overflowChest`.
+Tip: this is the easy way to make the single-enchant books the [Enchanter](Enchanter) uses.

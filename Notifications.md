@@ -1,44 +1,16 @@
-# Notifications (ntfy)
+# Notifications
 
-AquariusProxy can push alerts straight to **[ntfy](https://ntfy.sh)** — no account, no token,
-just a topic name — for the events only the bot process itself can see:
+The bot can send alerts to your phone through [ntfy](https://ntfy.sh): free, no account needed. This works alongside Discord, not instead of it.
 
-- **Visual range** — a player entered / left visual range, or logged out while in range
-- **Connection state** — connected to the destination server, disconnected, login failed
-- **Proxy events** — currently just login failures; more may be added over time
+It can tell you when:
 
-This is independent of the **Discord** module (`discord.*`), which keeps working unchanged. Ntfy
-is additive, not a replacement — enable either, both, or neither.
+- a player comes into view, leaves or logs out nearby;
+- the bot connects, disconnects or fails to log in;
+- and, if you turn them on: combat and safety, queue, proxy security and access, account login and maintenance alerts.
 
-If you manage this bot with **[Aquarius Bot Manager](https://github.com/aquariusnetwork9/Aquarius-Bot-Manager/wiki/Notifications)**,
-its Notifications tab covers the *manager's own* alerts (scheduled jobs, watchdog restarts, the
-bot's OS process going offline/online) and can share the same ntfy topic as this bot's config
-below, so everything lands in one place.
+## Set it up
 
-## Config
+1. Install the **ntfy** app and subscribe to a topic name only you know (make it random).
+2. Turn it on in the bot's settings under **notifications → ntfy**: set **enabled** and your **topic**. Each kind of alert can be switched on or off and given a priority.
 
-There's no command for this yet — edit `config.json` directly, or through ABM's per-instance
-**Config** tab (`Notifications` category) if you use it. Fields under `notifications.ntfy`:
-
-```json
-"notifications": {
-  "ntfy": {
-    "enabled": false,
-    "server": "https://ntfy.sh",
-    "topic": "",
-    "visualRange": { "enabled": true, "priority": 5, "tags": "warning,eyes" },
-    "offline":     { "enabled": true, "priority": 4, "tags": "red_circle" },
-    "online":      { "enabled": true, "priority": 2, "tags": "green_circle" },
-    "proxyEvent":  { "enabled": true, "priority": 1, "tags": "" }
-  }
-}
-```
-
-- `server` — ntfy.sh, or your own [self-hosted instance](https://ntfy.sh/docs/install/).
-- `topic` — anyone who knows this string can subscribe, so treat it as the only "secret" here.
-  Generate something random rather than a guessable word.
-- Each event bucket has its own `enabled`/`priority` (ntfy 1=min – 5=urgent)/`tags`
-  (comma-separated [ntfy tags/emoji](https://ntfy.sh/docs/publish/#tags-emojis)).
-
-Restart isn't required to pick up a config edit — each event checks `notifications.ntfy.enabled`
-and its own bucket's `enabled` at send time.
+There's no command for this yet. The easiest way is the bot's **Config** tab in [Aquarius Bot Manager](https://github.com/aquariusnetwork9/Aquarius-Bot-Manager/wiki/Notifications), under Notifications. Otherwise edit `config.json`. Changes apply without a restart.

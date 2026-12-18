@@ -1,43 +1,23 @@
-# Built-in plugins — AquariusSentry and World Saver
+# Sentry & World Saver
 
-Since 5.14.0, [AquariusSentry](https://github.com/aquariusnetwork9/AquariusSentry) and [World Saver](https://github.com/aquariusnetwork9/World-Saver) ship inside `AquariusProxy.jar`. They load like plugins (same commands, same config files in `plugins/config/`), so there is nothing to download or install.
+Both come built into AquariusProxy and are **off** until you turn them on. If you used the separate plugin jars before, delete them from the `plugins` folder; your settings carry over.
 
-If you used the plugin jars before, delete `AquariusSentry-*.jar` and `World-Saver-*.jar` from `plugins/`. The proxy ignores them anyway and logs a warning at startup. Your existing config files keep working.
+## AquariusSentry: activity log and alerts
 
-Both are **off** by default.
-
-## AquariusSentry — activity log and alerts
-
-Logs what players do around the bot (blocks, containers, combat, entities, and changes made while the bot was away) and can alert you in Discord. Data is stored in `plugins/AquariusSentry/`.
+Records what players do near the bot (blocks broken and placed, chests opened, fights, and changes made while the bot was away) and can alert you on Discord.
 
 1. `sentry on`
-2. Optional: mark the areas you care about with `sentry zone add <name> <radius>` (centred on the bot) or `sentry zone add <name> <x1> <z1> <x2> <z2>`.
-3. Optional alerts: `sentry alerts on`, then `sentry alerts channel <channel id>` (or `sentry alerts webhook <url>`), and `sentry alerts test`.
+2. Optional: mark areas to watch with `sentry zone add <name> <radius>` (around the bot) or `sentry zone add <name> <x1> <z1> <x2> <z2>`.
+3. Optional alerts: `sentry alerts on`, then `sentry alerts channel <channel id>`, then `sentry alerts test`.
 
-```
-sentry on/off | status
-sentry recent [count] | player <name> [count]
-sentry zone add <name> <radius> | zone add <name> <x1> <z1> <x2> <z2> | zone del <name> | zone list
-sentry alerts on/off | zonesOnly on/off | category <category> on/off
-sentry alerts minConfidence <confirmed/high/medium/low/unknown>
-sentry alerts channel <channel id>|off | webhook <url>|off | test
-sentry log <category> on/off | categories
-sentry ignore add|del <player> | ignore list
-sentry reach <blocks> | self on/off | unattributed on/off
-sentry joinLeave on/off | deathMessages <off/nearby/all> | maps on/off
-```
+See what happened with `sentry recent` or `sentry player <name>`. Full guide: [AquariusSentry wiki](https://github.com/aquariusnetwork9/AquariusSentry/wiki).
 
-Full guide: [AquariusSentry wiki](https://github.com/aquariusnetwork9/AquariusSentry/wiki).
+## World Saver: keep a copy of the world
 
-## World Saver — save the loaded world
+Saves every chunk the bot loads, and the chests it opens, as a normal singleplayer world in the `world-saver` folder next to the proxy. Copy that folder into your Minecraft `saves` folder to explore it.
 
-Saves every chunk the bot loads (and containers it opens) into a normal singleplayer world in `world-saver/<server>-<date>/` next to the proxy. Copy that folder into your Minecraft `saves` folder to open it.
+- `worldsaver on` / `off`
+- `worldsaver save` saves right now.
+- `worldsaver containers on` also saves chest contents.
 
-```
-worldsaver on/off | status | save
-worldsaver name <name> | name auto
-worldsaver interval <seconds>
-worldsaver containers on/off | skipEmpty on/off | safeRules on/off
-```
-
-Alias: `wsave`. Full guide: [World Saver wiki](https://github.com/aquariusnetwork9/World-Saver/wiki).
+Full guide: [World Saver wiki](https://github.com/aquariusnetwork9/World-Saver/wiki).

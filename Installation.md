@@ -1,57 +1,46 @@
-# Installation & running
+# Installation
 
-AquariusProxy runs on **Java 21+**. It's a headless proxy: it opens a local Minecraft server you connect *through*, and logs your account into the destination server (2b2t by default).
+You need **Java 21 or newer** and at least **1 GB of RAM** (2 GB recommended). It runs on Windows, Linux and macOS.
 
-> ⚠️ **Java only — supported platforms & specs.** AquariusProxy is designed for and validated **only on the Java release channel** (the `.jar`, run on **Java 21+**) on **Windows, Ubuntu/Linux, and macOS**. The native GraalVM (`linux`) build and any other OS or runtime are **not tested or validated** — always use the Java jar / `java` channel. The JVM + ViaVersion need roughly **600 MB on top of the OS**, so run it on a host with **at least 1 GB of RAM (2 GB recommended)**. A 512 MB VPS is **not** enough.
+> The easiest way to run one or many bots is [Aquarius Bot Manager](https://github.com/aquariusnetwork9/Aquarius-Bot-Manager): it installs Java and AquariusProxy for you and gives you a web dashboard.
 
-## Get the jar
+## Run it yourself
 
-**A. Build it (recommended for this fork)**
+**With the launcher (updates itself):** download the launcher for your system from the [latest launcher release](https://github.com/aquariusnetwork9/AquariusProxy/releases/latest), unzip it into its own folder and run `launch`. It downloads Java and AquariusProxy and asks a few setup questions.
 
-```bash
-git clone https://github.com/aquariusnetwork9/AquariusProxy.git
-cd AquariusProxy
-./gradlew shadowJar          # Windows: gradlew.bat shadowJar
-java -jar build/libs/AquariusProxy.jar
-```
+**Just the jar:**
 
-**B. Download it** — grab `AquariusProxy.jar` from the [Releases](https://github.com/aquariusnetwork9/AquariusProxy/releases) page and `java -jar AquariusProxy.jar`.
+1. Download **AquariusProxy.jar** from the [Releases](https://github.com/aquariusnetwork9/AquariusProxy/releases) page and put it in its own folder.
+2. Start it: `java -jar AquariusProxy.jar`
 
-On first start it generates `config.json` and `launch_config.json` in the working directory and opens a server on `localhost:25565`. Connect with a Minecraft 1.21.4 client (any version via ViaVersion), or drive it from the terminal / Discord. Use the `connect` command to log the bot into the destination server. Running a cracked account into 6b6t? See **[6b6t support](6b6t-Support)** 🧪 for the account setup and what's different there.
+**Then:** type `connect`. The first time, it shows a Microsoft link and code: open the link, enter the code and sign in.
 
-## Control surfaces
+To play through the bot, join `localhost:25565` with Minecraft 1.21.4 (other versions work too).
 
-All three share the same command set — only the prefix differs:
+On a VPS, run it inside `tmux` or `screen` so it keeps going when you close SSH. For several bots, give each its own folder.
 
-| Surface | How to send a command |
-| --- | --- |
-| Terminal | type the command directly, **no prefix** (`aquariusminer on`) |
-| Discord | configured prefix, default `.` (`.aqm on`) |
-| In-game chat | configured prefix `/` or `!` (`/aqm on`) |
+## Sending commands
 
-This wiki uses the `.` (Discord / in-game) prefix in examples.
+The same commands work everywhere; only the prefix changes:
 
-## Running under the ZenithProxy launcher
+| Where | Prefix | Example |
+| --- | --- | --- |
+| Terminal | none | `aqm on` |
+| Discord | `.` | `.aqm on` |
+| In-game chat | `/` or `!` | `/aqm on` |
 
-The official ZenithProxy launcher (auto-update, service management, native builds) expects a file named **`ZenithProxy.jar`**. To run AquariusProxy under it, deploy the built `AquariusProxy.jar` to the launcher directory **renamed to `ZenithProxy.jar`** — the file *contents* are what matter; the banner will still read AquariusProxy. Set `auto_update: false` in `launch_config.json` so the launcher keeps your custom jar (or point `repo_owner`/`repo_name` at `aquariusnetwork9`/`AquariusProxy` to pull AquariusProxy releases).
-
-The launcher setup, hosting providers, Linux/VPS notes, and Docker instructions from upstream ZenithProxy all still apply — see the [ZenithProxy wiki](https://wiki.2b2t.vc) for those.
-
-## Running on a server (keep it alive)
-
-Run it inside a terminal multiplexer so it survives your SSH session closing:
-
-- [tmux](https://tmuxcheatsheet.com/how-to-install-tmux/) (recommended)
-- [screen](https://linuxize.com/post/how-to-use-linux-screen/)
-
-For multiple bots, give each its own folder with its own launcher files, config, port, and Discord bot.
+This wiki uses the `.` prefix.
 
 ## First commands
 
-```
-connect                # log the account into the destination server
-help                   # list every command
-status                 # release channel, connection state, modules
-```
+- `connect` / `disconnect`: log the bot in or out.
+- `status`: what it's doing right now.
+- `help`: every command. `help <command>` explains one.
 
-See the [Command Reference](Command-Reference) for the built-in modules.
+## Updating
+
+Download the new jar from Releases and replace the old one, then restart. Your settings are kept.
+
+With the launcher, updates install by themselves.
+
+Cracked 6b6t account? See [6b6t support](6b6t-Support).

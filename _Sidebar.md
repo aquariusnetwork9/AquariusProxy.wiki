@@ -1,42 +1,38 @@
 **[AquariusProxy](Home)**
 
-- [What's New](Whats-New)
 - [Installation](Installation)
 - [Command Reference](Command-Reference)
-- [Movement & Transport](Movement-and-Transport)
-- [The ShiftClick fix](The-ShiftClick-Fix)
-- [Notifications (ntfy)](Notifications)
+- [What's New](Whats-New)
 - [FAQ](FAQ)
 
-**6b6t support** 🧪 *(new)*
-
-- [6b6t support](6b6t-Support)
-
-**Remote control & access**
-
-- [Access Control (RBAC)](Access-Control)
-- [ProxyBridge](ProxyBridge)
-- [WhisperControl](WhisperControl)
-
-**Built-in modules**
+**Modules**
 
 - [AquariusMiner](AquariusMiner)
-- [AquariusSniffer](AquariusSniffer)
 - [PearlPlus](PearlPlus)
-- [VillagerTrader](VillagerTrader)
 - [PearlDrop](PearlDrop)
+- [VillagerTrader](VillagerTrader)
 - [KitMaker](KitMaker)
 - [Regear](Regear)
-- [ElytraPilot](ElytraPilot)
 - [Enchanter](Enchanter)
+- [ElytraPilot](ElytraPilot)
 - [Sentry & World Saver](Built-in-Plugins)
+- [AquariusSniffer](AquariusSniffer)
+- [Movement & Transport](Movement-and-Transport)
 
-**Stash system**
+**Stash shop**
 
 - [Order System](OrderSystem)
 - [StashScanner](StashScanner)
 - [OrderFiller](OrderFiller)
 
-**Extending**
+**Sharing a bot**
 
-- [Plugin Development](Plugin-Development)
+- [Access Control](Access-Control)
+- [WhisperControl](WhisperControl)
+- [ProxyBridge](ProxyBridge)
+
+**More**
+
+- [6b6t support](6b6t-Support)
+- [Notifications](Notifications)
+- [Plugins](Plugin-Development)

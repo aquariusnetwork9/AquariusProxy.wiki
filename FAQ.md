@@ -1,49 +1,37 @@
 # FAQ
 
-### How is AquariusProxy different from ZenithProxy?
+### How is it different from ZenithProxy?
 
-It's a fork. It keeps everything ZenithProxy does and adds the [ShiftClick inventory fix](The-ShiftClick-Fix) plus nine [built-in automation modules](Home#built-in-modules). The package is renamed `com.zenith` → `com.aquarius` and it identifies as AquariusProxy. See the [Home page](Home) for the full diff.
+It's ZenithProxy plus built-in automation modules (see [Home](Home)) and a fix that makes shift-clicking work on 2b2t. Everything ZenithProxy does still works.
 
 ### Do I have to use the modules?
 
-No. They all default to **off** and add no overhead until enabled. AquariusProxy with everything off behaves like stock ZenithProxy (plus the inventory fix).
+No. They're all off until you turn them on.
 
-### Where are a module's settings stored?
+### Where are the settings?
 
-In the main `config.json` under `client.extra.<module>` (e.g. `client.extra.aquariusMiner`, `client.extra.enchanter`). There are no separate plugin config files — everything is configured through commands. See the [Command Reference](Command-Reference).
+Change them with commands; `help <command>` shows the options. They're saved in `config.json` next to the jar.
 
-### Do I still get the stock ZenithProxy features and commands?
+### Container automation does nothing on 2b2t
 
-Yes — AntiAFK, AutoEat, KillAura, AutoTotem, AutoArmor, VisualRange, Spammer, AutoFish, the Discord / terminal / in-game control surfaces, ViaVersion multi-version support, etc. are all present and unchanged. Run `help` for the full list, or see the [2b2t.vc command wiki](https://wiki.2b2t.vc).
-
-### Can I run it under the official ZenithProxy launcher?
-
-Yes — deploy the built `AquariusProxy.jar` to the launcher directory renamed to `ZenithProxy.jar` (contents matter, not the filename) and set `auto_update: false`, or point `repo_owner`/`repo_name` at `aquariusnetwork9`/`AquariusProxy` to pull AquariusProxy releases. See [Installation](Installation).
-
-### My container automation (shulker filling, trading, enchanting) does nothing on 2b2t
-
-That's the exact bug the [ShiftClick fix](The-ShiftClick-Fix) addresses — make sure you're running AquariusProxy (not stock ZenithProxy). Every container-using module relies on it.
+Stock ZenithProxy's shift-click gets rejected by 2b2t's anti-cheat. AquariusProxy fixes that, so make sure you're running AquariusProxy.
 
 ### Can I use ZenithProxy plugins?
 
-The `java` release channel still supports the plugin SDK. But the headline AquariusProxy modules are **native built-ins** (no plugin jars), so most things you'd want a plugin for are already included.
+Not as-is: they need a small rebuild. See [Plugins](Plugin-Development).
 
-### Does this work on servers other than 2b2t?
+### Does it work on other servers?
 
-Yes — the proxy is protocol-level and server-agnostic by default. 6b6t additionally has **purpose
--built support** 🧪 (cracked accounts, its auth-lobby/PicoLimbo login relay, whitelist-gated `/tpa`
-auto-accept, and a hover-flight elytra mode for 6b6t) — see
-[6b6t support](6b6t-Support). It's new and not yet live-tested. `/home`-based homes aren't
-supported on 6b6t right now — 6b6t replaced the text command with an in-game GUI.
+Yes. 6b6t has extra support: see [6b6t support](6b6t-Support).
 
-### Is this against the rules / will I get banned?
+### Will I get banned?
 
-AquariusProxy is for anarchy servers like 2b2t that permit automation. As with any bot, use your own judgement and accounts. The proxy implements only the network protocol — it can't do anything a vanilla client packet stream couldn't.
+It's made for anarchy servers like 2b2t that allow bots. Movement and combat modules can still get flagged by anti-cheat, so try new things somewhere safe first.
 
 ### How do I update?
 
-Pull the latest [release](https://github.com/aquariusnetwork9/AquariusProxy/releases) (or `git pull` + `./gradlew shadowJar`) and swap the jar, then restart. Your `config.json` carries over.
+The launcher updates by itself. Otherwise download the new jar from [Releases](https://github.com/aquariusnetwork9/AquariusProxy/releases), replace the old one and restart.
 
 ---
 
-For proxy fundamentals, hosting guides, DNS/SRV setup, disconnect troubleshooting, and the stock command reference, see the upstream [ZenithProxy wiki](https://wiki.2b2t.vc).
+For hosting, disconnects and ZenithProxy's own commands, see the [ZenithProxy wiki](https://wiki.2b2t.vc).
