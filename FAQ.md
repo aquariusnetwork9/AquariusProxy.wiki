@@ -2,7 +2,7 @@
 
 ### How is it different from ZenithProxy?
 
-It's ZenithProxy plus built-in automation modules (see [Home](Home)) and a fix that makes shift-clicking work on 2b2t. Everything ZenithProxy does still works.
+It's ZenithProxy plus built-in automation modules (see [Home](Home)). Everything ZenithProxy does still works.
 
 ### Do I have to use the modules?
 
@@ -14,7 +14,7 @@ Change them with commands; `help <command>` shows the options. They're saved in 
 
 ### Container automation does nothing on 2b2t
 
-Stock ZenithProxy's shift-click gets rejected by 2b2t's anti-cheat. AquariusProxy fixes that, so make sure you're running AquariusProxy.
+Make sure the module is turned on and its containers are within reach. Stock ZenithProxy only handles shift-click in your inventory, chests and shulker boxes, so modules that use other windows (like anvils) need AquariusProxy.
 
 ### Can I use ZenithProxy plugins?
 
