@@ -4,7 +4,7 @@ An always-online Minecraft bot for 2b2t (and 6b6t), built on [ZenithProxy](https
 
 On top of everything ZenithProxy does, it adds a set of **built-in automation modules**: mining, trading, kit making, enchanting, pearl loading, elytra autopilot and more. There's nothing extra to install. It also handles shift-click in windows stock ZenithProxy doesn't, like anvils, which some modules rely on.
 
-> **Current version: 5.14.0.** See [What's New](Whats-New).
+> **Current version: 5.14.1.** See [What's New](Whats-New).
 
 ## Start here
 

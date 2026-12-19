@@ -1,6 +1,10 @@
 # What's New
 
-## 5.14.0 (current)
+## 5.14.1 (current)
+
+- **Anvil shift-click fixed.** Shift-clicking in an anvil now does exactly what the server expects, so the [Enchanter](Enchanter) runs cleanly instead of the server correcting its anvil window after every combine.
+
+## 5.14.0
 
 - **Based on ZenithProxy 3.8.3.**
 - **E-bounce reworked for 2b2t's anti-cheat.** Highway bouncing was broken by Grim's newer elytra checks. The new style holds about 36 blocks/second with no setbacks on a Grim test server. It hasn't been run on 2b2t yet, so watch the first trips. `.fly bouncestyle legacy` brings back the old style. See [ElytraPilot](ElytraPilot).
