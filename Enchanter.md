@@ -34,5 +34,6 @@ Curses are never added unless you ask: `.enc curse <item> vanishing on` or `bind
 ## Tips
 
 - Use [VillagerTrader](VillagerTrader) to make the books.
+- It reads the real anvil cost and throws just enough bottles to cover it, two bottles a second, so a full set uses far fewer bottles than it used to.
 - On a laggy server, slow it down with `.enc pace`.
 - More options: [Command Reference](Command-Reference#enchanter-enc).

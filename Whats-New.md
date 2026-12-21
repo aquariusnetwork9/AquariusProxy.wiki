@@ -1,6 +1,16 @@
 # What's New
 
-## 5.14.1 (current)
+## 6.0.0 (current)
+
+- **E-bounce confirmed on 2b2t, and it now looks ahead.** 35-39 blocks/second with no setbacks on the real highways. It changes lanes around blocks in the road, stops and walks through walls and 2-high doorways, follows the road when it steps down, and bounces over slabs and short holes. See [ElytraPilot](ElytraPilot#how-it-gets-past-things).
+- **New: [AutoCrafter](AutoCrafter).** Crafts any 1.21.4 crafting recipe up to a target count, with exact batch sizing and output to a chest or packed shulkers. It also makes banners and shields from saved designs, brews every potion (splash and lingering too), makes firework rockets, map and book copies, dyed leather, decorated pots and armor trims, uses the stonecutter and smithing table, and combines damaged gear. First 2b2t run: three shulkers of diamond armor in about 90 seconds.
+- **Litematica builder rework.** Supported block order, real neighbour clicks, restock from shulkers and storage chests, wrong blocks broken instead of built around, and signs, item frames and water. See [Litematica builder](Litematica).
+- **HighwayBuilder rework.** Adjustable floor width, guardrails, all 8 directions, lava sealing past the walls, and ender chest farming for obsidian. See [HighwayBuilder](HighwayBuilder).
+- **Enchanter uses about 40% fewer XP bottles** and throws them faster. It tops up to the anvil's real cost instead of a guess. See [Enchanter](Enchanter).
+- **Several Discord manager roles.** `discord role <id>,<id>` or `discord role add <id>` / `discord role del <id>`: anyone with any of them can run manager commands, and manager pings mention all of them.
+- **Aquarius Bot Manager viewer** shows the bot's inventory, sign text and map images.
+
+## 5.14.1
 
 - **Anvil shift-click fixed.** Shift-clicking in an anvil now does exactly what the server expects, so the [Enchanter](Enchanter) runs cleanly instead of the server correcting its anvil window after every combine.
 

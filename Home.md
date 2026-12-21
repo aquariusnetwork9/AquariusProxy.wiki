@@ -2,9 +2,9 @@
 
 An always-online Minecraft bot for 2b2t (and 6b6t), built on [ZenithProxy](https://github.com/rfresh2/ZenithProxy). Your account stays logged in around the clock; you can join through it and play, or control it from Discord, a terminal or in-game chat.
 
-On top of everything ZenithProxy does, it adds a set of **built-in automation modules**: mining, trading, kit making, enchanting, pearl loading, elytra autopilot and more. There's nothing extra to install. It also handles shift-click in windows stock ZenithProxy doesn't, like anvils, which some modules rely on.
+On top of everything ZenithProxy does, it adds a set of **built-in automation modules**: mining, crafting, building, trading, kit making, enchanting, pearl loading, elytra autopilot and more. There's nothing extra to install. It also handles shift-click in windows stock ZenithProxy doesn't, like anvils, which some modules rely on.
 
-> **Current version: 5.14.1.** See [What's New](Whats-New).
+> **Current version: 6.0.0.** See [What's New](Whats-New).
 
 ## Start here
 
@@ -25,6 +25,9 @@ On top of everything ZenithProxy does, it adds a set of **built-in automation mo
 | [Regear](Regear) | `.rg` | Grabs a kit shulker from the ender chest and gears up |
 | [Enchanter](Enchanter) | `.enc` | Turns plain gear into max-enchanted gear at an anvil |
 | [ElytraPilot](ElytraPilot) | `.fly` | Elytra autopilot: highway bounce, nether flight, long trips |
+| [AutoCrafter](AutoCrafter) | `.autocraft` | Crafts anything to a target count: banners, potions, fireworks, trims, shulkers of gear |
+| [Litematica builder](Litematica) | `.litematica` | Builds a structure from a schematic, block for block |
+| [HighwayBuilder](HighwayBuilder) | `.highway` | Digs nether highways with an obsidian floor and guardrails |
 | [Sentry & World Saver](Built-in-Plugins) | `sentry`, `worldsaver` | Activity log and alerts; save the world the bot sees |
 | [AquariusSniffer](AquariusSniffer) | `.aqm sniff` | Packet capture for troubleshooting |
 

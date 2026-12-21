@@ -127,6 +127,45 @@ ppApi selfService on/off
 
 Run `.fly` alone for every fine-tuning setting.
 
+## AutoCrafter (`.autocraft`)
+
+```
+.autocraft on/off | status | list | clear
+.autocraft add <item> <count> | del <item>
+.autocraft add banner <design> <count> | add shield <design> <count>
+.autocraft add potion <effect> [splash|lingering] <count> | potions
+.autocraft add firework <design> <count> | add map/book/tipped <count>
+.autocraft add dyed <leather_item> <dye+dye> <count> | add pot <back> <left> <right> <front> <count>
+.autocraft add trim <armor> <pattern> <material> <count> | add mapzoom | add maplock
+.autocraft add repair <item|all>
+.autocraft output inventory/chest/shulker | outputpos here | outputpos <x> <y> <z>
+.autocraft keep <item> <count> | reserve <slots> | radius <n> | recheck <seconds>
+.autocraft plan <item> <count> | recipes <item>
+.banner save <name> <design> | copy <name> | list | show <name> | del <name> | patterns
+.firework save <name> <design> | list | show <name> | del <name>
+```
+
+## Litematica builder (`.litematica`)
+
+```
+.litematica list | load <file> | origin <x> <y> <z> | origin here
+.litematica start | pause | stop | status | panel
+.litematica missing pause/continue | skip <n> | skip all
+.litematica scaffold <item> | reach <blocks>
+.litematica restock chests/shulkers on/off | restock radius <blocks>
+.litematica storage <x1> <y1> <z1> <x2> <y2> <z2> | storage clear | empties <x> <y> <z> | carry <n> | echest on/off
+```
+
+## HighwayBuilder (`.highway`)
+
+```
+.highway start [dir] | pause | resume | stop | status
+.highway dir <n/s/e/w/ne/nw/se/sw> | distance <blocks>
+.highway width <blocks> | height <blocks> | rails on/off | railclear on/off | floor on/off | block <item>
+.highway lava on/off | lavarange <0-4> | echest on/off
+.highway restock chests/shulkers on/off | restock radius <blocks>
+```
+
 ## Sentry & World Saver
 
 ```

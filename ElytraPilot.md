@@ -11,7 +11,18 @@ Bounces along a flat road (the 2b2t nether highways, or any long flat road) with
 1. Pick the road: `.fly highway <N/S/E/W/NE/SE/NW/SW>` for a 2b2t highway, or `.fly road <y>` plus `.fly heading <yaw>` for any flat road (yaw: 0 south, 90 west, 180 north, -90 east).
 2. Start: `.fly ebounce on`. If it stalls, `.fly restart`.
 
-> ⚠️ **Reworked in 5.14.0 for 2b2t's anti-cheat, not yet tried on 2b2t.** It runs cleanly at about 36 b/s on a Grim test server. Watch the first runs. `.fly bouncestyle legacy` brings back the old style.
+**Works on 2b2t.** It holds 35-39 blocks/second on the 2b2t highways with no setbacks. Use `.fly highway <dir>` on the 2b2t highways: it keeps the bot on the centre line. `.fly heading` on its own doesn't steer back to the middle, so when the bot is already on a spawn highway it switches to that highway's centre line by itself.
+
+### How it gets past things
+
+The bot looks 8-32 blocks down the road while it bounces:
+
+- **Something in the lane** (a block, a torch post, a wall at one side): it moves over to a clear lane that still has floor, and carries on at full speed.
+- **Nothing clear** (a full wall, a 2-high doorway): it stops before it, walks through or around, and starts bouncing again on the other side.
+- **The road steps down a block**: it follows the new level. A small bump (slab height) or a short hole is bounced straight over.
+- **Stuck against something**: after a few setbacks in a row it stops and walks past instead of hitting it again.
+
+`.fly bouncestyle legacy` brings back the old pre-Grim style (it gets flagged on 2b2t).
 
 For long hauls it keeps itself going:
 
