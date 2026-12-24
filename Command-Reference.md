@@ -156,6 +156,19 @@ Run `.fly` alone for every fine-tuning setting.
 .litematica storage <x1> <y1> <z1> <x2> <y2> <z2> | storage clear | empties <x> <y> <z> | carry <n> | echest on/off
 ```
 
+Next release:
+
+```
+.litematica convert <file> --to=litematic|schem|nbt
+.litematica fast on/off | fast burst <n> | settle <ticks>
+.litematica elytra on/off | elytra distance <blocks> | elytra rise <blocks> | elytra swapback on/off
+.litematica kit on/off | handback on/off | craft on/off | echest shulkers <n> | check
+.litematica split <file> [--blocks=<n>] [--terrain] [--exclude=a,b] [--area=x0,z0,x1,z1] [--out=<folder>]
+.litematica series <folder> | series status | series materials | series reset | series off
+.litematica fleet name <name> | folder <path> | tools
+.litematica probe reach <item> | probe rate <ticks> <item> | probe multi <n> <item> | probe status | probe stop
+```
+
 ## HighwayBuilder (`.highway`)
 
 ```

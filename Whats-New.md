@@ -1,5 +1,9 @@
 # What's New
 
+## Next release
+
+- **Litematica builder for big builds.** Reads WorldEdit `.schem` and `.schematic` files and converts between formats. Splits a huge schematic into parts that several bots build together, sharing one storage. Places plain blocks several at a time, about three times faster. Flies with an elytra and rockets instead of climbing on scaffold. New storage options: take just what's needed from a shulker, hand back half-used shulkers, craft what runs out, and ender chest overflow. `.litematica check` lists what's short before you start. See [Litematica builder](Litematica#big-builds-with-several-bots-next-release), including what to expect from big builds.
+
 ## 6.0.0 (current)
 
 - **E-bounce confirmed on 2b2t, and it now looks ahead.** 35-39 blocks/second with no setbacks on the real highways. It changes lanes around blocks in the road, stops and walks through walls and 2-high doorways, follows the road when it steps down, and bounces over slabs and short holes. See [ElytraPilot](ElytraPilot#how-it-gets-past-things).
