@@ -4,6 +4,8 @@ Digs nether highways. It tunnels through netherrack, lays an obsidian floor with
 
 Command: `.highway` (also `.hwy`)
 
+> 🖥 **Easier from your browser:** in [Aquarius Bot Manager](https://github.com/aquariusnetwork9/Aquarius-Bot-Manager/wiki), open the bot's [Control Surface](https://github.com/aquariusnetwork9/Aquarius-Bot-Manager/wiki/Control-Surface) and pick **Highway Builder** to turn it on and change its settings with switches and fields.
+
 ## Start
 
 1. Stand the bot on the highway line, facing the way you want to build.

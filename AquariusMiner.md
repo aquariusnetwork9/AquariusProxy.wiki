@@ -4,6 +4,8 @@ An AFK quarry. It clears an area layer by layer from the top down, picks the rig
 
 Command: `.aqm`
 
+> 🖥 **Easier from your browser:** in [Aquarius Bot Manager](https://github.com/aquariusnetwork9/Aquarius-Bot-Manager/wiki), open the bot's [Control Surface](https://github.com/aquariusnetwork9/Aquarius-Bot-Manager/wiki/Control-Surface) and pick **Auto Miner** to turn it on and change its settings with switches and fields. You edit the keep list there too.
+
 ## Set it up
 
 1. **Gear:** ender chests, a **silk-touch pickaxe** (kept only for picking the ender chest back up), a normal efficiency pickaxe, food, and **empty shulkers inside the ender chest**.

@@ -1,6 +1,7 @@
 **[AquariusProxy](Home)**
 
 - [Installation](Installation)
+- [Aquarius Bot Manager](https://github.com/aquariusnetwork9/Aquarius-Bot-Manager/wiki)
 - [Command Reference](Command-Reference)
 - [What's New](Whats-New)
 - [FAQ](FAQ)

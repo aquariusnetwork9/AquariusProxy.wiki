@@ -39,4 +39,6 @@ The API only listens on the machine itself by default. If members connect from e
 - `perms panel` posts a control panel in Discord.
 - The ProxyBridge mod's `/pb admin` opens a screen in-game.
 
+Sharing the bot through a browser instead? [Aquarius Bot Manager](https://github.com/aquariusnetwork9/Aquarius-Bot-Manager/wiki) has its own logins and share links, each with their own permissions. See [Security](https://github.com/aquariusnetwork9/Aquarius-Bot-Manager/wiki/Security).
+
 All commands: [Command Reference](Command-Reference#access-control-perms).

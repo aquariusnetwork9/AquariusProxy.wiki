@@ -4,6 +4,8 @@ Counts the kits in your stash for the [Order System](OrderSystem). It walks your
 
 Command: `.ss`. Needs the stash database: see [Order System](OrderSystem#set-it-up).
 
+> 🖥 **Easier from your browser:** in [Aquarius Bot Manager](https://github.com/aquariusnetwork9/Aquarius-Bot-Manager/wiki), open the bot's [Control Surface](https://github.com/aquariusnetwork9/Aquarius-Bot-Manager/wiki/Control-Surface) and pick **Stash Manager** to turn it on and change its settings with switches and fields.
+
 ## Use it
 
 1. Point it at the stash: `.ss region <x> <y> <z> <radius>` (`0 0 0` uses where the bot stands).

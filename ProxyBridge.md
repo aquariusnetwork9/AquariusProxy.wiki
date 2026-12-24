@@ -19,4 +19,6 @@ A Fabric mod (Minecraft 1.21.4) that members install in their own game to work w
 4. So whispers reroute: `/pb bots ign <name> <bot's in-game name>`.
 5. Optional: set a pull key under **Controls → ProxyBridge**.
 
+**Bot owners:** the bot's side of ProxyBridge (on/off, and which commands the mod may run) is under **Proxy Bridge** on the bot's [Control Surface](https://github.com/aquariusnetwork9/Aquarius-Bot-Manager/wiki/Control-Surface) in [Aquarius Bot Manager](https://github.com/aquariusnetwork9/Aquarius-Bot-Manager/wiki).
+
 All commands: [Command Reference](Command-Reference#proxybridge-pb).

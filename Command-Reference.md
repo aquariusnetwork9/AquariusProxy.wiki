@@ -4,6 +4,8 @@ Every AquariusProxy command on one page. Type them with no prefix in the termina
 
 ZenithProxy's own commands (AntiAFK, AutoEat, KillAura and the rest) work as usual: run `help`, or see the [ZenithProxy command list](https://wiki.2b2t.vc/Commands).
 
+> 🖥 **Rather click than type?** [Aquarius Bot Manager](https://github.com/aquariusnetwork9/Aquarius-Bot-Manager/wiki) has switches and settings for the modules on the bot's [Control Surface](https://github.com/aquariusnetwork9/Aquarius-Bot-Manager/wiki/Control-Surface), its own tabs for the builder, the AutoCrafter, the Renamer and the BundleMaker, and a console with autocomplete for everything else.
+
 ## Everyday
 
 ```
@@ -168,6 +170,8 @@ Run `.fly` alone for every fine-tuning setting.
 
 ## Renamer (`.rename`) — 6.1
 
+In Aquarius Bot Manager: the **🏷 Rename / Bundles** tab ([Rename and Bundles](https://github.com/aquariusnetwork9/Aquarius-Bot-Manager/wiki/Rename-and-Bundles)).
+
 ```
 .rename on/off | add <item|shulkers|all> <name> | del <item|all> | list | clear | status
 .rename input here | input <x> <y> <z> | input clear | output here | output <x> <y> <z> | output clear
@@ -175,6 +179,8 @@ Run `.fly` alone for every fine-tuning setting.
 ```
 
 ## BundleMaker (`.bundlemaker`) — 6.1
+
+In Aquarius Bot Manager: the **🏷 Rename / Bundles** tab ([Rename and Bundles](https://github.com/aquariusnetwork9/Aquarius-Bot-Manager/wiki/Rename-and-Bundles)).
 
 ```
 .bundlemaker on/off | craft on/off | pack on/off | perholder <1-16> | dye <color|off> | dyed on/off | status

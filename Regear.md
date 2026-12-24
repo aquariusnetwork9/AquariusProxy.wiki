@@ -4,6 +4,8 @@ Gears the bot up in one go: places an ender chest, takes out your kit shulker, e
 
 Command: `.rg`
 
+> 🖥 **Easier from your browser:** in [Aquarius Bot Manager](https://github.com/aquariusnetwork9/Aquarius-Bot-Manager/wiki), open the bot's [Control Surface](https://github.com/aquariusnetwork9/Aquarius-Bot-Manager/wiki/Control-Surface) and pick **Auto Regear** to turn it on and change its settings with switches and fields.
+
 ## Set it up
 
 1. Put a kit shulker with your loadout in the ender chest. Give it a unique name or colour. Carry an ender chest to place.

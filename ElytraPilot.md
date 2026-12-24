@@ -4,6 +4,8 @@ Elytra autopilot. It takes off, steers, uses fireworks, finds its way through th
 
 Command: `.fly`. The bot needs an elytra on and, for normal flight, fireworks in the hotbar.
 
+> 🖥 **Easier from your browser:** in [Aquarius Bot Manager](https://github.com/aquariusnetwork9/Aquarius-Bot-Manager/wiki), open the bot's [Control Surface](https://github.com/aquariusnetwork9/Aquarius-Bot-Manager/wiki/Control-Surface) and pick **Elytra Autopilot** to turn it on and change its settings with switches and fields. Click anywhere on its map to set a destination, then **▶ Send to Elytra**. You edit saved trips there too.
+
 ## Highway bounce (e-bounce)
 
 Bounces along a flat road (the 2b2t nether highways, or any long flat road) with **no fireworks**, at up to about 40 blocks/second.

@@ -4,6 +4,8 @@ Delivers paid orders for the [Order System](OrderSystem): it fetches the right k
 
 Command: `.of`. Needs the stash database and a recent [StashScanner](StashScanner) scan.
 
+> 🖥 **Easier from your browser:** in [Aquarius Bot Manager](https://github.com/aquariusnetwork9/Aquarius-Bot-Manager/wiki), open the bot's [Control Surface](https://github.com/aquariusnetwork9/Aquarius-Bot-Manager/wiki/Control-Surface) and pick **Order Filler** to turn it on and change its settings with switches and fields.
+
 ## Set it up
 
 1. Register pickup chests: `.order outgoing <x> <y> <z> [label]`

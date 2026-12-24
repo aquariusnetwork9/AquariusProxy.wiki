@@ -4,6 +4,8 @@ Turns plain gear into fully enchanted gear at an anvil. Stock chests with gear a
 
 Command: `.enc`
 
+> 🖥 **Easier from your browser:** in [Aquarius Bot Manager](https://github.com/aquariusnetwork9/Aquarius-Bot-Manager/wiki), open the bot's [Control Surface](https://github.com/aquariusnetwork9/Aquarius-Bot-Manager/wiki/Control-Surface) and pick **Auto Enchanter** to turn it on and change its settings with switches and fields.
+
 ## Set up the station
 
 Within 32 blocks of where the bot stands:

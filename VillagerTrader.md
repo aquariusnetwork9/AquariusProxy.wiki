@@ -4,6 +4,8 @@ Trades with villagers for you, nonstop: it refills the items you pay with from a
 
 Command: `.trader`
 
+> 🖥 **Easier from your browser:** in [Aquarius Bot Manager](https://github.com/aquariusnetwork9/Aquarius-Bot-Manager/wiki), open the bot's [Control Surface](https://github.com/aquariusnetwork9/Aquarius-Bot-Manager/wiki/Control-Surface) and pick **Villager Trading** to turn it on and change its settings with switches and fields. You edit trades and trade groups there too.
+
 ## Set it up
 
 1. Build a **compact** trading hall. The bot only trades with villagers it can see; it won't go looking.

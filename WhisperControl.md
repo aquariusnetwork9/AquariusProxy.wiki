@@ -2,6 +2,8 @@
 
 Lets trusted players whisper the bot simple orders in-game. Off by default; turn it on with `.wc on`.
 
+> 🖥 **Easier from your browser:** in [Aquarius Bot Manager](https://github.com/aquariusnetwork9/Aquarius-Bot-Manager/wiki), open the bot's [Control Surface](https://github.com/aquariusnetwork9/Aquarius-Bot-Manager/wiki/Control-Surface) and pick **Whisper Control** to turn it on and change its settings with switches and fields.
+
 ## Orders
 
 Whisper these to the bot (for example `/w <bot> protect`):

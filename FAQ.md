@@ -4,13 +4,17 @@
 
 It's ZenithProxy plus built-in automation modules (see [Home](Home)). Everything ZenithProxy does still works.
 
+### Is there a dashboard?
+
+Yes: [Aquarius Bot Manager](https://github.com/aquariusnetwork9/Aquarius-Bot-Manager/wiki). It runs your bots on your own PC or VPS and shows each one live in your browser: a 3D view, a map, its inventory and a console. The modules have switches and settings there, so most things need no commands at all.
+
 ### Do I have to use the modules?
 
 No. They're all off until you turn them on.
 
 ### Where are the settings?
 
-Change them with commands; `help <command>` shows the options. They're saved in `config.json` next to the jar.
+In [Aquarius Bot Manager](https://github.com/aquariusnetwork9/Aquarius-Bot-Manager/wiki), each module's settings are switches and fields on the bot's [Control Surface](https://github.com/aquariusnetwork9/Aquarius-Bot-Manager/wiki/Control-Surface), and the **Config** tab has the rest. Without it, change them with commands; `help <command>` shows the options. They're saved in `config.json` next to the jar.
 
 ### Container automation does nothing on 2b2t
 

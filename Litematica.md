@@ -6,6 +6,8 @@ Command: `.litematica` (also `.schematic`)
 
 > Big builds with several bots, fast placing, elytra flying, the storage and crafting options and the material check are new in 6.1.
 
+> 🖥 **Easier from your browser:** in [Aquarius Bot Manager](https://github.com/aquariusnetwork9/Aquarius-Bot-Manager/wiki), the bot's **🏗 Builder** tab uploads schematics from your computer or phone, shows them in 3D, checks the materials and has the build settings as buttons and switches, with convert, split and series for big builds. The 6.1 options need ABM 4.2. See [Builder tab](https://github.com/aquariusnetwork9/Aquarius-Bot-Manager/wiki/Builder).
+
 ## Build something
 
 1. Put the schematic in the bot's `schematics` folder, or upload the file to the bot's Discord channel.

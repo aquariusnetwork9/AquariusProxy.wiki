@@ -4,6 +4,8 @@ Stocks stasis chambers: the bot walks to each chamber, throws an ender pearl in 
 
 Command: `.pd`. The bot needs ender pearls.
 
+> 🖥 **Easier from your browser:** in [Aquarius Bot Manager](https://github.com/aquariusnetwork9/Aquarius-Bot-Manager/wiki), open the bot's [Control Surface](https://github.com/aquariusnetwork9/Aquarius-Bot-Manager/wiki/Control-Surface) and pick **Pearl Drop** to turn it on and change its settings with switches and fields.
+
 ## Use it
 
 1. Stand near your chambers and run `.pd scan`. It lists every chamber with a number and whether it's empty.

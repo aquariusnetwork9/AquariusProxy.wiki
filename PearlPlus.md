@@ -4,6 +4,8 @@ Players whisper the bot `load` and it opens their stasis chamber, teleporting th
 
 Command: `.pp`
 
+> 🖥 **Easier from your browser:** in [Aquarius Bot Manager](https://github.com/aquariusnetwork9/Aquarius-Bot-Manager/wiki), open the bot's [Control Surface](https://github.com/aquariusnetwork9/Aquarius-Bot-Manager/wiki/Control-Surface) and pick **Pearl Stasis** to turn it on and change its settings with switches and fields. You edit pearl spots there too; the **📍** button fills in the coordinates of the block the bot is looking at.
+
 ## Set it up
 
 1. Build your stasis chambers.

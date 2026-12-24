@@ -1,10 +1,19 @@
 # Installation
 
-You need **Java 21 or newer** and at least **1 GB of RAM** (2 GB recommended). It runs on Windows, Linux and macOS.
+## The easy way: Aquarius Bot Manager
 
-> The easiest way to run one or many bots is [Aquarius Bot Manager](https://github.com/aquariusnetwork9/Aquarius-Bot-Manager): it installs Java and AquariusProxy for you and gives you a web dashboard.
+[Aquarius Bot Manager](https://github.com/aquariusnetwork9/Aquarius-Bot-Manager/wiki) (ABM) is the dashboard made for AquariusProxy. It runs one bot or dozens on a Windows PC or a Linux VPS, and you control them all from your browser.
+
+1. **Install ABM.** On Windows, download it and double-click **Start Aquarius Bot Manager.bat**. On Linux, run the one-line installer. Step by step: [ABM installation](https://github.com/aquariusnetwork9/Aquarius-Bot-Manager/wiki/Installation).
+2. **Open the dashboard** in your browser and create your login.
+3. **Click 🚀 Deploy**, name the bot and pick **AquariusProxy**. ABM downloads Java and the bot for you.
+4. **Start the bot.** If it doesn't connect by itself, click **C** on its card. The first time, its console shows a Microsoft link and code: open the link, enter the code and sign in.
+
+From then on, everything is in the dashboard: switches and settings for the modules on the [Control Surface](https://github.com/aquariusnetwork9/Aquarius-Bot-Manager/wiki/Control-Surface), tabs for the builder, the AutoCrafter, the Renamer and the BundleMaker, a live 3D view and map, and a console for any command on this wiki.
 
 ## Run it yourself
+
+You need **Java 21 or newer** and at least **1 GB of RAM** (2 GB recommended). It runs on Windows, Linux and macOS.
 
 **With the launcher (updates itself):** download the launcher for your system from the [latest launcher release](https://github.com/aquariusnetwork9/AquariusProxy/releases/latest), unzip it into its own folder and run `launch`. It downloads Java and AquariusProxy and asks a few setup questions.
 
@@ -26,6 +35,7 @@ The same commands work everywhere; only the prefix changes:
 | Where | Prefix | Example |
 | --- | --- | --- |
 | Terminal | none | `aqm on` |
+| Aquarius Bot Manager console | none | `aqm on` |
 | Discord | `.` | `.aqm on` |
 | In-game chat | `/` or `!` | `/aqm on` |
 

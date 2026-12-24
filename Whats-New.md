@@ -2,6 +2,8 @@
 
 ## 6.1.0 (current)
 
+Aquarius Bot Manager 4.2 has buttons for the new features: convert, split, series and the big-build settings in the **🏗 Builder** tab, the **🏷 Rename / Bundles** tab, and shulker recolouring in the **🛠 Crafter** tab. See [ABM's changelog](https://github.com/aquariusnetwork9/Aquarius-Bot-Manager/wiki/Changelog).
+
 - **Litematica builder for big builds.** Reads WorldEdit `.schem` and `.schematic` files and converts between formats. Splits a huge schematic into parts that several bots build together, sharing one storage. Places plain blocks several at a time, about three times faster. Flies with an elytra and rockets instead of climbing on scaffold. New storage options: take just what's needed from a shulker, hand back half-used shulkers, craft what runs out, and ender chest overflow. `.litematica check` lists what's short before you start. See [Litematica builder](Litematica#big-builds-with-several-bots), including what to expect from big builds.
 - **New: Renamer** (`.rename`). Names items at an anvil: one item type, every shulker box or everything in the input chest, with input and output chests, a stop-after count and XP bottles for the levels.
 - **New: BundleMaker** (`.bundlemaker`). Crafts bundles from string and leather, dyes them and packs them into holders, and can run on its own from supply chests to an output chest.

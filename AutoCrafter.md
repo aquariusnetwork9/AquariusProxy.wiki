@@ -4,6 +4,8 @@ Crafts items until there are as many as you asked for. It knows every 1.21.4 cra
 
 Command: `.autocraft` (also `.craft`)
 
+> 🖥 **Easier from your browser:** in [Aquarius Bot Manager](https://github.com/aquariusnetwork9/Aquarius-Bot-Manager/wiki), the bot's **🛠 Crafter** tab does everything on this page with buttons, and has designers for banners, shields and firework rockets. See [Crafter tab](https://github.com/aquariusnetwork9/Aquarius-Bot-Manager/wiki/AutoCrafter).
+
 ## Quick start: 27 diamond chestplates in a shulker
 
 1. Stand the bot at a station with a crafting table, chests of materials, a chest of **empty shulkers** and an empty **output chest**. Everything should be within 8 blocks and 3 blocks up or down.
@@ -75,5 +77,3 @@ With `.autocraft stations on` (default) it also uses the stonecutter and smithin
 - `.autocraft table on/off`: place a carried crafting table if none is nearby.
 - `.autocraft pace <click> <settle> <action>`: slow it down on a laggy server.
 - `.autocraft recipes <item>`: show every recipe for an item.
-
-In Aquarius Bot Manager, the AutoCrafter panel does all of this with buttons, including a banner designer and a firework designer.
