@@ -1,10 +1,14 @@
 # What's New
 
-## Next release
+## 6.1.0 (current)
 
-- **Litematica builder for big builds.** Reads WorldEdit `.schem` and `.schematic` files and converts between formats. Splits a huge schematic into parts that several bots build together, sharing one storage. Places plain blocks several at a time, about three times faster. Flies with an elytra and rockets instead of climbing on scaffold. New storage options: take just what's needed from a shulker, hand back half-used shulkers, craft what runs out, and ender chest overflow. `.litematica check` lists what's short before you start. See [Litematica builder](Litematica#big-builds-with-several-bots-next-release), including what to expect from big builds.
+- **Litematica builder for big builds.** Reads WorldEdit `.schem` and `.schematic` files and converts between formats. Splits a huge schematic into parts that several bots build together, sharing one storage. Places plain blocks several at a time, about three times faster. Flies with an elytra and rockets instead of climbing on scaffold. New storage options: take just what's needed from a shulker, hand back half-used shulkers, craft what runs out, and ender chest overflow. `.litematica check` lists what's short before you start. See [Litematica builder](Litematica#big-builds-with-several-bots), including what to expect from big builds.
+- **New: Renamer** (`.rename`). Names items at an anvil: one item type, every shulker box or everything in the input chest, with input and output chests, a stop-after count and XP bottles for the levels.
+- **New: BundleMaker** (`.bundlemaker`). Crafts bundles from string and leather, dyes them and packs them into holders, and can run on its own from supply chests to an output chest.
+- **KitMaker bundles.** A kit can now hold bundles with exact contents: `.kitmaker bundle <slot> add <item> <count>`.
+- **AutoCrafter recolours shulker boxes.** `.autocraft add recolor <color> [count|all]` dyes shulker boxes of other colours, keeping their contents and names, and crafts the dye from flowers when it runs out.
 
-## 6.0.0 (current)
+## 6.0.0
 
 - **E-bounce confirmed on 2b2t, and it now looks ahead.** 35-39 blocks/second with no setbacks on the real highways. It changes lanes around blocks in the road, stops and walks through walls and 2-high doorways, follows the road when it steps down, and bounces over slabs and short holes. See [ElytraPilot](ElytraPilot#how-it-gets-past-things).
 - **New: [AutoCrafter](AutoCrafter).** Crafts any 1.21.4 crafting recipe up to a target count, with exact batch sizing and output to a chest or packed shulkers. It also makes banners and shields from saved designs, brews every potion (splash and lingering too), makes firework rockets, map and book copies, dyed leather, decorated pots and armor trims, uses the stonecutter and smithing table, and combines damaged gear. First 2b2t run: three shulkers of diamond armor in about 90 seconds.

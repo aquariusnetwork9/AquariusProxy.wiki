@@ -89,6 +89,7 @@ ppApi selfService on/off
 .km maxkits <n> | partial on/off
 .km pauseplayer on/off | autodc on/off
 .km status | panel
+.km bundle <slot> add <item> <count> | bundle <slot> clear | bundle <slot> list   (6.1)
 ```
 
 ## Regear (`.rg`)
@@ -138,6 +139,7 @@ Run `.fly` alone for every fine-tuning setting.
 .autocraft add dyed <leather_item> <dye+dye> <count> | add pot <back> <left> <right> <front> <count>
 .autocraft add trim <armor> <pattern> <material> <count> | add mapzoom | add maplock
 .autocraft add repair <item|all>
+.autocraft add recolor <color> [count|all]   (6.1)
 .autocraft output inventory/chest/shulker | outputpos here | outputpos <x> <y> <z>
 .autocraft keep <item> <count> | reserve <slots> | radius <n> | recheck <seconds>
 .autocraft plan <item> <count> | recipes <item>
@@ -154,11 +156,6 @@ Run `.fly` alone for every fine-tuning setting.
 .litematica scaffold <item> | reach <blocks>
 .litematica restock chests/shulkers on/off | restock radius <blocks>
 .litematica storage <x1> <y1> <z1> <x2> <y2> <z2> | storage clear | empties <x> <y> <z> | carry <n> | echest on/off
-```
-
-Next release:
-
-```
 .litematica convert <file> --to=litematic|schem|nbt
 .litematica fast on/off | fast burst <n> | settle <ticks>
 .litematica elytra on/off | elytra distance <blocks> | elytra rise <blocks> | elytra swapback on/off
@@ -167,6 +164,22 @@ Next release:
 .litematica series <folder> | series status | series materials | series reset | series off
 .litematica fleet name <name> | folder <path> | tools
 .litematica probe reach <item> | probe rate <ticks> <item> | probe multi <n> <item> | probe status | probe stop
+```
+
+## Renamer (`.rename`) — 6.1
+
+```
+.rename on/off | add <item|shulkers|all> <name> | del <item|all> | list | clear | status
+.rename input here | input <x> <y> <z> | input clear | output here | output <x> <y> <z> | output clear
+.rename max <items> | radius <n> | xp on/off | xpreserve <bottles> | reserve <slots> | pace <action> <settle> <fill>
+```
+
+## BundleMaker (`.bundlemaker`) — 6.1
+
+```
+.bundlemaker on/off | craft on/off | pack on/off | perholder <1-16> | dye <color|off> | dyed on/off | status
+.bundlemaker automate on/off | leather/string/dyechest/output here | leather/string/dyechest/output <x> <y> <z>
+.bundlemaker trip <stacks> | pace <click> <settle>
 ```
 
 ## HighwayBuilder (`.highway`)

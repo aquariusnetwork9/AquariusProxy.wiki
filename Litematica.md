@@ -4,7 +4,7 @@ Builds a structure from a schematic block for block, in the exact block states: 
 
 Command: `.litematica` (also `.schematic`)
 
-> Speed, flying, the storage options, crafting, the material check and building with several bots come with the next release. They're described below and marked **(next release)**.
+> Big builds with several bots, fast placing, elytra flying, the storage and crafting options and the material check are new in 6.1.
 
 ## Build something
 
@@ -20,10 +20,10 @@ Command: `.litematica` (also `.schematic`)
 ## Files it reads
 
 - Litematica `.litematic`
-- WorldEdit `.schem`, and `.schematic` files from WorldEdit or old MCEdit **(next release)**
+- WorldEdit `.schem`, and `.schematic` files from WorldEdit or old MCEdit
 - Vanilla structure-block `.nbt`
 
-`.litematica convert <file> --to=litematic` (or `schem`, `nbt`) writes a copy in another format **(next release)**.
+`.litematica convert <file> --to=litematic` (or `schem`, `nbt`) writes a copy in another format.
 
 ## How it builds
 
@@ -33,7 +33,7 @@ Command: `.litematica` (also `.schematic`)
 - To reach high parts it walks on the build and pillars or bridges with a scaffold block (`.litematica scaffold <item>`), and removes every scaffold block at the end.
 - Signs get their text, dye colour, glow and wax. Item frames get their item and rotation. Water sources and waterlogged blocks are placed.
 
-## Speed (next release)
+## Speed
 
 - `.litematica fast on`: plain blocks go down several at a time, without stopping between them, even while the bot walks. Blocks that need a careful look or a second click (stairs, doors, redstone and the like) still go one at a time. About three times faster on a build of plain blocks.
 - `.litematica settle <ticks>`: how long it waits after each block placed one at a time (default 8). 4 is faster on a good connection.
@@ -49,7 +49,7 @@ Fast placing stays inside those limits.
 
 To measure another server, stand the bot in open air with a few stacks of a block and use `.litematica probe reach <item>`, `probe rate <ticks> <item>` or `probe multi <n> <item>`. `probe status` shows the result, and `probe stop` ends it.
 
-## Getting around (next release)
+## Getting around
 
 Besides climbing on scaffold, the bot can fly with an elytra and rockets.
 
@@ -70,7 +70,7 @@ The bot restocks itself from chests and shulkers near the build.
 - `.litematica empties <x> <y> <z>`: where empty shulkers go (default: back where they came from).
 - `.litematica carry <n>`: shulkers carried per trip (0 = as many as fit). 6 works well.
 
-How it uses the storage **(next release)**:
+How it uses the storage:
 
 - A trip plans for everything the bot still needs, not just the next few blocks.
 - `.litematica kit on/off` (on): when it needs only a little from a shulker, it opens the shulker right at the storage, takes that and puts it back. The shulker stays where other bots can use it.
@@ -85,7 +85,7 @@ When a material runs out:
 - `.litematica missing continue`: it skips those blocks and keeps going.
 - While paused, `.litematica skip <n>` or `.litematica skip all` skips the missing blocks.
 
-## Big builds with several bots (next release)
+## Big builds with several bots
 
 1. Split the schematic into parts: `.litematica split <file> --blocks=6000`. The parts go in a folder named after it (`<name>-parts`).
    - `--terrain` leaves out natural ground saved with the build.
